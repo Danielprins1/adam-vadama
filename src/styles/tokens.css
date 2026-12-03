@@ -1,0 +1,50 @@
+/* Design tokens — Adam v'Adama
+ * Brand green sampled from the supplied JNF logo: #02AE6E.
+ * #02AE6E on white is ~2.9:1, so text/controls use the deeper greens below (AA). */
+:root {
+  color-scheme: light;
+  --brand: #02ae6e;          /* logo, decorative fills, progress */
+  --green: #00794b;          /* text links, active states (≈5.4:1 on white) */
+  --green-ink: #005c39;
+  --green-tint: #e7f6ef;
+  --green-tint-2: #cfeee0;
+
+  --ink: #121412;            /* near-black text */
+  --ink-2: #3a3e3b;
+  --muted: #5f6460;          /* ≈6:1 on white */
+  --line: #e6e8e4;
+  --line-2: #d6d9d4;
+  --bg: #ffffff;
+  --surface: #f5f6f3;
+  --surface-2: #eef1ec;
+  --danger: #b4231b;
+  --night: #0f1110;
+
+  --font: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-he: 'Noto Sans Hebrew Variable', 'Noto Sans Hebrew', 'Arial Hebrew', 'David', sans-serif;
+
+  --r-xs: 10px;
+  --r-s: 14px;
+  --r-m: 20px;
+  --r-l: 28px;
+  --r-pill: 999px;
+
+  --pad: 20px;
+  --maxw: 1080px;
+  --nav-h: 64px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.42, .52, 1);   /* subtle overshoot */
+  --spring-soft: cubic-bezier(.3, 1.18, .5, 1);
+
+  --shadow-1: 0 1px 2px rgba(18, 20, 18, .06), 0 6px 20px rgba(18, 20, 18, .06);
+  --shadow-float: 0 10px 34px rgba(18, 20, 18, .16), 0 2px 6px rgba(18, 20, 18, .08);
+
+  /* Liquid Glass */
+  --glass-bg: rgba(255, 255, 255, .58);
+  --glass-brd: rgba(255, 255, 255, .72);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .25);
+  --glass-blur: blur(22px) saturate(185%);
+}
