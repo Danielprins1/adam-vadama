@@ -5,7 +5,6 @@ import { Cover, usePlayer } from '../components/Player';
 import { PageHeader } from '../components/PageHeader';
 import { go } from '../lib/router';
 import { useReducedMotion } from '../lib/motion';
-import { Hero } from '../components/Expressive';
 
 function DemoBanner() {
   return (
@@ -23,10 +22,13 @@ export function Shiron() {
 
   return (
     <div className="page page--shiron">
-      <Hero tone="night" he="שירון" eyebrow="Liedjesboek" title="Shiron">
-        <button className="btn btn--sun" onClick={() => go('vinyl')}><Disc3 size={18} strokeWidth={1.75} aria-hidden /> Vinyl-modus</button>
-      </Hero>
-      <div className="overlap">
+      <header className="pagehead pagehead--row">
+        <div>
+          <p className="eyebrow"><span lang="he" dir="rtl">שירון</span> · liedjesboek</p>
+          <h1 className="h1">Shiron</h1>
+        </div>
+        <button className="btn btn--ghost" onClick={() => go('vinyl')}><Disc3 size={18} strokeWidth={1.75} aria-hidden /> Vinyl-modus</button>
+      </header>
       <label className="search">
         <Search size={18} strokeWidth={1.75} aria-hidden />
         <span className="sr-only">Zoek een lied</span>
@@ -39,7 +41,7 @@ export function Shiron() {
           <h2 id="rec-t" className="h2">Aanbevolen reisliedjes</h2>
           <ul className="covers">
             {rec.map((t) => (
-              <li key={t.id} className="rv">
+              <li key={t.id}>
                 <button className="covercard" onClick={() => open(t.id)}>
                   <Cover t={t} />
                   <strong>{t.title}</strong>
@@ -68,7 +70,6 @@ export function Shiron() {
           </ol>
         ) : <p className="empty">Geen liedjes gevonden.</p>}
       </section>
-      </div>
     </div>
   );
 }

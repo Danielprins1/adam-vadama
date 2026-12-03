@@ -4,7 +4,6 @@ import { CATEGORIES, WORDS, searchWords, type Word } from '../data/words';
 import { PageHeader } from '../components/PageHeader';
 import { go } from '../lib/router';
 import { useStored } from '../lib/storage';
-import { Hero } from '../components/Expressive';
 
 function useFavs() {
   const [favs, setFavs] = useStored<string[]>('adama.favorieten.v1', []);
@@ -32,14 +31,15 @@ export function Dictionary() {
 
   return (
     <div className="page page--dict">
-      <Hero tone="green" he="מילון" eyebrow={<><span lang="he" dir="rtl" className="he">עברית</span> · Hebreeuws</>} title="Woordenboek">
-      <label className="search search--hero">
+      <header className="pagehead">
+        <p className="eyebrow he-eyebrow"><span lang="he" dir="rtl">מילון</span> · Hebreeuws</p>
+        <h1 className="h1">Woordenboek</h1>
+      </header>
+      <label className="search">
         <Search size={18} strokeWidth={1.75} aria-hidden />
         <span className="sr-only">Zoek op Hebreeuws, Nederlands of uitspraak</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek: shalom, water, תודה…" autoComplete="off" />
       </label>
-      </Hero>
-      <div className="overlap">
 
       {q.trim() ? (
         <section aria-live="polite" aria-label="Zoekresultaten">
@@ -52,7 +52,7 @@ export function Dictionary() {
             {CATEGORIES.map((c, i) => {
               const n = WORDS.filter((w) => w.cat === c.id).length;
               return (
-                <li key={c.id} className={`cat cat--${i} rv`} style={{ '--rd': `${i * 70}ms` } as React.CSSProperties}>
+                <li key={c.id} className={`cat cat--${i}`}>
                   <a href={`#woorden-${c.id}`} onClick={(e) => { e.preventDefault(); go(`woorden-${c.id}`); }}>
                     <span className="cat__he he" lang="he" dir="rtl" aria-hidden>{c.he}</span>
                     <span className="cat__title">{c.title}</span>
@@ -71,7 +71,6 @@ export function Dictionary() {
           <p className="muted small">Spelling en uitspraak worden nog gecontroleerd vóór publicatie.</p>
         </>
       )}
-      </div>
     </div>
   );
 }

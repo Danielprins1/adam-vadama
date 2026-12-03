@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { TRIP } from '../data/trip';
 import { now, tripPhase } from '../lib/time';
-import { Roll } from './Expressive';
 
+const pad = (n: number) => String(n).padStart(2, '0');
 
 /**
  * Big typographic date + live countdown. Tabular figures and fixed-width
@@ -40,7 +40,7 @@ export function Countdown() {
             {parts.map((p) => (
               <div key={p.l} className="cd__unit">
                 <dt className="sr-only">{p.l}</dt>
-                <dd><Roll className="cd__num" value={p.v} pad={2} /><span className="cd__lab">{p.l}</span></dd>
+                <dd><span className="cd__num">{p.l === 'dagen' ? p.v : pad(p.v)}</span><span className="cd__lab">{p.l}</span></dd>
               </div>
             ))}
           </dl>

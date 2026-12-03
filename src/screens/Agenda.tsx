@@ -7,7 +7,6 @@ import { BottomSheet } from '../components/BottomSheet';
 import { layoutDay, fmtDuration } from '../lib/timeline';
 import { dayKey, fmtDate, now, tripPhase } from '../lib/time';
 import { useMedia } from '../lib/useMedia';
-import { Hero } from '../components/Expressive';
 
 const WEEKDAYS = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za']; // week begint op zondag
 const MONTHS = [{ y: 2026, m: 12 }, { y: 2027, m: 1 }];
@@ -81,13 +80,13 @@ function DayStrip({ selected, onPick }: { selected: string; onPick: (d: string) 
 function Timeline({ day }: { day: AgendaDay }) {
   const blocks = useMemo(() => layoutDay(day.items), [day]);
   return (
-    <ol className="tl" aria-label="Planning" key={day.date}>
+    <ol className="tl" aria-label="Planning">
       {blocks.map((b, i) => {
-        if (b.type === 'gap') return <li key={i} className="tl__gap tl-in" style={{ height: b.h, '--rd': `${i * 60}ms` } as React.CSSProperties} aria-hidden><span /></li>;
+        if (b.type === 'gap') return <li key={i} className="tl__gap" style={{ height: b.h }} aria-hidden><span /></li>;
         const Icon = AGENDA_ICONS[b.item.icon];
         if (b.type === 'part') {
           return (
-            <li key={i} className="tl__row tl__row--part tl-in" style={{ minHeight: b.h, '--rd': `${i * 60}ms` } as React.CSSProperties}>
+            <li key={i} className="tl__row tl__row--part" style={{ minHeight: b.h }}>
               <span className="tl__time tl__time--part">{PART_LABEL[b.item.part]}</span>
               <span className="tl__rail"><span className="tl__dot tl__dot--open"><Icon size={18} strokeWidth={1.75} aria-hidden /></span></span>
               <span className="tl__body">
@@ -99,7 +98,7 @@ function Timeline({ day }: { day: AgendaDay }) {
         }
         if (b.type === 'moment') {
           return (
-            <li key={i} className="tl__row tl-in" style={{ height: b.h, '--rd': `${i * 60}ms` } as React.CSSProperties}>
+            <li key={i} className="tl__row" style={{ height: b.h }}>
               <time className="tl__time num">{b.item.time}</time>
               <span className="tl__rail"><span className="tl__dot"><Icon size={18} strokeWidth={1.75} aria-hidden /></span></span>
               <span className="tl__body"><strong>{b.item.title}</strong></span>
@@ -107,7 +106,7 @@ function Timeline({ day }: { day: AgendaDay }) {
           );
         }
         return (
-          <li key={i} className="tl__row tl__row--span tl-in" style={{ height: b.h, '--rd': `${i * 60}ms` } as React.CSSProperties}>
+          <li key={i} className="tl__row tl__row--span" style={{ height: b.h }}>
             <span className="tl__time tl__time--span num"><time>{b.item.start}</time><time>{b.item.end}</time></span>
             <span className="tl__rail"><span className="tl__cap"><Icon size={18} strokeWidth={1.75} aria-hidden /></span></span>
             <span className="tl__body">
@@ -124,7 +123,7 @@ function Timeline({ day }: { day: AgendaDay }) {
 export function Agenda() {
   const wide = useMedia('(min-width: 960px)');
   const [sel, setSel] = useState(initialDay);
-  const [open, setOpen] = useState(() => tripPhase() === 'during');
+  const [open, setOpen] = useState(true);
   const today = dayKey(now(), TRIP.destZone);
   const day = AGENDA.find((d) => d.date === sel)!;
   const idx = TRIP_DAYS.indexOf(sel);
@@ -141,13 +140,14 @@ export function Agenda() {
 
   return (
     <div className="page page--agenda">
-      <Hero tone="ink" he="לוח זמנים" eyebrow="27 dec – 3 jan" title="Agenda">
-        <p className="hero__meta"><span className="num">8</span> reisdagen · <span className="hero__pill">concept</span></p>
-      </Hero>
-      <div className="agenda overlap">
+      <header className="pagehead">
+        <p className="eyebrow">27 dec – 3 jan</p>
+        <h1 className="h1">Agenda</h1>
+      </header>
+      <div className="agenda">
         <div className="agenda__cal">
-          {!wide && !open && <button className="btn btn--primary agenda__cta" onClick={() => setOpen(true)}>Bekijk dag {idx + 1} · {fmtDate(sel, { day: 'numeric', month: 'short' })}</button>}
           {MONTHS.map((mm) => <Month key={mm.m} {...mm} selected={sel} today={today} onPick={pick} />)}
+          {!wide && !open && <button className="btn btn--primary" onClick={() => setOpen(true)}>Toon planning van dag {idx + 1}</button>}
         </div>
         {wide ? (
           <section className="daypanel" aria-labelledby="day-title">{header}{body}</section>

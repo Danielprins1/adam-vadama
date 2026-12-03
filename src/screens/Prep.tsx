@@ -11,11 +11,11 @@ export function Forms() {
   const toast = useToast();
   return (
     <div className="page page--sub">
-      <PageHeader title="Formulieren" parent="home" eyebrow="Voorbereiding" tone="green" />
+      <PageHeader title="Formulieren" parent="home" eyebrow="Voorbereiding" />
       <p className="lede">Hier vind je straks de formulieren die vóór vertrek ingevuld moeten worden. In deze demo worden geen gegevens verzameld.</p>
       <ul className="list">
         {FORMS.map((f) => (
-          <li key={f.id} className="row rv">
+          <li key={f.id} className="row">
             <span className="row__icon" aria-hidden><FileText size={20} strokeWidth={1.75} /></span>
             <span className="row__main">
               <strong>{f.title}</strong>
@@ -32,7 +32,7 @@ export function Forms() {
 const TBC = 'Nog te bevestigen';
 function Pass({ dir, date }: { dir: 'Heenreis' | 'Terugreis'; date: string }) {
   return (
-    <article className="pass rv" aria-label={`${dir}, ${date}`}>
+    <article className="pass" aria-label={`${dir}, ${date}`}>
       <header className="pass__head">
         <span className="pass__dir"><Plane size={18} strokeWidth={1.75} aria-hidden style={dir === 'Terugreis' ? { transform: 'scaleX(-1)' } : undefined} />{dir}</span>
         <span className="pass__date">{date}</span>
@@ -56,7 +56,7 @@ function Pass({ dir, date }: { dir: 'Heenreis' | 'Terugreis'; date: string }) {
 export function Flights() {
   return (
     <div className="page page--sub">
-      <PageHeader title="Vluchtgegevens" parent="home" eyebrow="Voorbereiding" tone="ink" />
+      <PageHeader title="Vluchtgegevens" parent="home" eyebrow="Voorbereiding" />
       <p className="lede">Zodra de vluchten bevestigd zijn verschijnen hier de details. Er wordt geen live status getoond.</p>
       <div className="passes">
         <Pass dir="Heenreis" date="zo 27 dec 2026" />
@@ -76,7 +76,7 @@ export function Packing() {
 
   return (
     <div className="page page--sub">
-      <PageHeader title="Paklijst" parent="home" eyebrow="Voorbereiding" tone="sun" />
+      <PageHeader title="Paklijst" parent="home" eyebrow="Voorbereiding" />
       <div className="pack-hero">
         <Photo k="duinen" className="pack-hero__img" sizes="(min-width: 900px) 640px, 100vw" alt="" eager />
         <div className="pack-hero__meter glass">
@@ -93,7 +93,7 @@ export function Packing() {
       {PACKING.map((cat) => {
         const n = cat.items.filter((i) => checked.includes(i.id)).length;
         return (
-          <fieldset key={cat.id} className="pack rv">
+          <fieldset key={cat.id} className="pack">
             <legend className="pack__legend"><span className="h3">{cat.title}</span><span className="muted num">{n}/{cat.items.length}</span></legend>
             {cat.items.map((it) => {
               const on = checked.includes(it.id);
@@ -126,7 +126,7 @@ export function Packing() {
 export function Install() {
   return (
     <div className="page page--sub">
-      <PageHeader title="Op je beginscherm" parent="home" eyebrow="App installeren" tone="sand" />
+      <PageHeader title="Op je beginscherm" parent="home" eyebrow="App installeren" />
       <p className="lede">Adam v’Adama werkt als gewone website, maar je kunt hem ook als app op je telefoon zetten.</p>
       <div className="steps2">
         <section className="howto">
