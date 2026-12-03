@@ -98,7 +98,7 @@ export function BottomSheet({ open, onClose, labelledBy, header, children }: Pro
 
   return (
     <div
-      className={`sheet ${open ? 'is-open' : ''} ${dy ? 'is-drag' : ''} ${snap === 'full' ? 'is-full' : ''}`}
+      className={`sheet glass-sheet ${open ? 'is-open' : ''} ${dy ? 'is-drag' : ''} ${snap === 'full' ? 'is-full' : ''}`}
       role="dialog"
       aria-modal="false"
       aria-labelledby={labelledBy}

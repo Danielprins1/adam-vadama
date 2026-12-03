@@ -8,6 +8,15 @@ import App from './App';
 import { setLocale } from './i18n';
 
 setLocale('nl');
+
+// Liquid Glass: the specular highlight follows the pointer / finger on any glass surface.
+addEventListener('pointermove', (e) => {
+  const g = (e.target as Element | null)?.closest?.('.glass, .glass-btn, .glass-sheet') as HTMLElement | null;
+  if (!g) return;
+  const r = g.getBoundingClientRect();
+  g.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+  g.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+}, { passive: true });
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
 
 // PWA: register the service worker only on a real HTTPS origin, top-level window.

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { House, CalendarDays, BookOpen, Languages, Music2 } from 'lucide-react';
 import { go, TABS, type Tab } from '../lib/router';
 import { t } from '../i18n';
@@ -13,8 +14,18 @@ const LABEL = { home: 'nav.home', agenda: 'nav.agenda', blog: 'nav.blog', woorde
  */
 export function NavBar({ active }: { active: Tab }) {
   const i = TABS.indexOf(active);
+  // 'jelly' lens: stretch the active indicator while it travels
+  const prev = useRef(i);
+  const [moving, setMoving] = useState(false);
+  useEffect(() => {
+    if (prev.current === i) return;
+    prev.current = i;
+    setMoving(true);
+    const t = window.setTimeout(() => setMoving(false), 520);
+    return () => clearTimeout(t);
+  }, [i]);
   return (
-    <nav className="nav glass" aria-label={t('nav.label')} style={{ '--i': i } as React.CSSProperties}>
+    <nav className={`nav glass ${moving ? 'is-moving' : ''}`} aria-label={t('nav.label')} style={{ '--i': i } as React.CSSProperties}>
       <div className="nav__brand" aria-hidden><Logo size={34} markOnly /><span>Adam v’Adama</span></div>
       <div className="nav__track">
       <span className="nav__dot" aria-hidden />

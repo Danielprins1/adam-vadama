@@ -15,7 +15,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={show}>
       {children}
-      <div className={`toast ${msg ? 'is-on' : ''}`} role="status" aria-live="polite">{msg}</div>
+      <div className={`toast glass glass--dark ${msg ? 'is-on' : ''}`} role="status" aria-live="polite">{msg}</div>
     </Ctx.Provider>
   );
 }

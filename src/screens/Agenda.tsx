@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PartyPopper, Sparkles } from 'lucide-react';
-import { AGENDA, AGENDA_STATUS, PART_LABEL, type AgendaDay } from '../data/agenda';
+import { AGENDA, AGENDA_STATUS, type AgendaDay } from '../data/agenda';
 import { TRIP, TRIP_DAYS } from '../data/trip';
 import { AGENDA_ICONS } from '../components/Icons';
 import { BottomSheet } from '../components/BottomSheet';
@@ -80,43 +80,33 @@ function DayStrip({ selected, onPick }: { selected: string; onPick: (d: string) 
 function Timeline({ day }: { day: AgendaDay }) {
   const blocks = useMemo(() => layoutDay(day.items), [day]);
   return (
-    <ol className="tl" aria-label="Planning">
-      {blocks.map((b, i) => {
-        if (b.type === 'gap') return <li key={i} className="tl__gap" style={{ height: b.h }} aria-hidden><span /></li>;
-        const Icon = AGENDA_ICONS[b.item.icon];
-        if (b.type === 'part') {
+    <>
+      <ol className="tl" aria-label="Programma">
+        {blocks.map((b, i) => {
+          const Icon = AGENDA_ICONS[b.item.icon];
+          if (b.type === 'span') {
+            return (
+              <li key={i} className="tl__row tl__row--span" style={{ height: b.h }}>
+                <span className="tl__time tl__time--span num"><time>{b.item.start}</time><time>{b.item.end}</time></span>
+                <span className="tl__rail"><span className="tl__cap"><Icon size={18} strokeWidth={1.75} aria-hidden /></span></span>
+                <span className="tl__body">
+                  <strong>{b.item.title}</strong>
+                  <span className="muted small">{b.item.label} · {fmtDuration(b.minutes!)}</span>
+                </span>
+              </li>
+            );
+          }
           return (
-            <li key={i} className="tl__row tl__row--part" style={{ minHeight: b.h }}>
-              <span className="tl__time tl__time--part">{PART_LABEL[b.item.part]}</span>
-              <span className="tl__rail"><span className="tl__dot tl__dot--open"><Icon size={18} strokeWidth={1.75} aria-hidden /></span></span>
-              <span className="tl__body">
-                <strong>{b.item.title}</strong>
-                <span className="muted small">{b.item.note ?? (b.item.part === 'ntb' ? 'Tijd volgt' : 'Tijd NTB')}</span>
-              </span>
-            </li>
-          );
-        }
-        if (b.type === 'moment') {
-          return (
-            <li key={i} className="tl__row" style={{ height: b.h }}>
-              <time className="tl__time num">{b.item.time}</time>
-              <span className="tl__rail"><span className="tl__dot"><Icon size={18} strokeWidth={1.75} aria-hidden /></span></span>
+            <li key={i} className={`tl__row ${b.type === 'open' ? 'tl__row--part' : ''}`} style={{ minHeight: b.h }}>
+              <span className={`tl__time ${b.type === 'open' ? 'tl__time--part' : 'num'}`}>{b.item.label}</span>
+              <span className="tl__rail"><span className={`tl__dot ${b.type === 'open' ? 'tl__dot--open' : ''}`}><Icon size={18} strokeWidth={1.75} aria-hidden /></span></span>
               <span className="tl__body"><strong>{b.item.title}</strong></span>
             </li>
           );
-        }
-        return (
-          <li key={i} className="tl__row tl__row--span" style={{ height: b.h }}>
-            <span className="tl__time tl__time--span num"><time>{b.item.start}</time><time>{b.item.end}</time></span>
-            <span className="tl__rail"><span className="tl__cap"><Icon size={18} strokeWidth={1.75} aria-hidden /></span></span>
-            <span className="tl__body">
-              <strong>{b.item.title}</strong>
-              <span className="muted small">{b.item.start}–{b.item.end} · {fmtDuration(b.minutes)}</span>
-            </span>
-          </li>
-        );
-      })}
-    </ol>
+        })}
+      </ol>
+      {day.note && <p className="tl__note">{day.note}</p>}
+    </>
   );
 }
 
@@ -131,8 +121,8 @@ export function Agenda() {
 
   const header = (
     <div className="dayhead">
-      <p className="eyebrow">Dag {idx + 1} · {fmtDate(sel, { weekday: 'long' })}</p>
-      <h2 id="day-title" className="h2">{fmtDate(sel, { day: 'numeric', month: 'long' })}</h2>
+      <p className="eyebrow">Dag {idx + 1} · {fmtDate(sel, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+      <h2 id="day-title" className="h2">{day.title}</h2>
       <span className="chip chip--concept">{AGENDA_STATUS}</span>
     </div>
   );

@@ -29,7 +29,7 @@ export function Shiron() {
         </div>
         <button className="btn btn--ghost" onClick={() => go('vinyl')}><Disc3 size={18} strokeWidth={1.75} aria-hidden /> Vinyl-modus</button>
       </header>
-      <label className="search">
+      <label className="search glass">
         <Search size={18} strokeWidth={1.75} aria-hidden />
         <span className="sr-only">Zoek een lied</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek een lied" autoComplete="off" />
@@ -99,7 +99,7 @@ export function NowPlaying() {
             <span className="np__track"><span /></span>
             <span className="np__times num muted small"><span>–:––</span><span>Geen afspeelbron (demo)</span><span>–:––</span></span>
           </div>
-          <div className="np__ctrl">
+          <div className="np__ctrl glass">
             <button className="icon-btn icon-btn--lg" onClick={() => shuffle()} aria-label="Shuffle: kies een willekeurig aanbevolen lied"><Shuffle size={20} strokeWidth={1.75} /></button>
             <button className="icon-btn icon-btn--lg" onClick={() => step(-1)} aria-label="Vorige"><SkipBack size={22} strokeWidth={1.75} /></button>
             <button className="play" onClick={play} aria-label="Afspelen (nog niet gekoppeld)"><Play size={28} strokeWidth={2} /></button>

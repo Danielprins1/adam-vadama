@@ -22,8 +22,9 @@ function usePrepParallax(reduced: boolean) {
       el.querySelectorAll<HTMLElement>('.prep').forEach((card) => {
         const c = card.getBoundingClientRect();
         const off = (c.left + c.width / 2 - mid) / r.width; // -1..1
-        card.style.setProperty('--px', `${(-off * 18).toFixed(2)}px`);
-        card.style.setProperty('--py', `${(vy * -14).toFixed(2)}px`);
+        card.style.setProperty('--px', `${(-off * 64).toFixed(2)}px`);
+        card.style.setProperty('--py', `${(vy * -56).toFixed(2)}px`);
+        card.style.setProperty('--ps', (1.06 + Math.min(0.08, Math.abs(off) * 0.08)).toFixed(3));
       });
     };
     const req = () => { if (!raf) raf = requestAnimationFrame(update); };
@@ -96,7 +97,7 @@ export function Home() {
             <a key={c.route} href={'#' + c.route} className="prep" onClick={(e) => { e.preventDefault(); go(c.route); }}>
               <Photo k={c.photo} sizes="(min-width: 900px) 320px, 72vw" className="prep__img" alt="" />
               <span className="prep__shade" aria-hidden />
-              <span className="prep__text">
+              <span className="prep__text glass glass--photo">
                 <span className="prep__title">{c.title}</span>
                 <span className="prep__sub">{c.sub}</span>
               </span>

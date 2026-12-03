@@ -35,7 +35,7 @@ export function Dictionary() {
         <p className="eyebrow he-eyebrow"><span lang="he" dir="rtl">מילון</span> · Hebreeuws</p>
         <h1 className="h1">Woordenboek</h1>
       </header>
-      <label className="search">
+      <label className="search glass">
         <Search size={18} strokeWidth={1.75} aria-hidden />
         <span className="sr-only">Zoek op Hebreeuws, Nederlands of uitspraak</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek: shalom, water, תודה…" autoComplete="off" />
@@ -117,7 +117,7 @@ export function Flashcards({ cat }: { cat: string }) {
         </button>
       </div>
 
-      <div className="fc-ctrl">
+      <div className="fc-ctrl glass">
         <button className="icon-btn icon-btn--lg" onClick={() => to(i - 1)} disabled={i === 0} aria-label="Vorige kaart"><ChevronLeft size={22} strokeWidth={1.75} /></button>
         <button className="btn btn--ghost" onClick={() => setFlip((f) => !f)}><RotateCw size={18} strokeWidth={1.75} aria-hidden /> Draai</button>
         <button className={`icon-btn icon-btn--lg fav ${favs.includes(w.id) ? 'is-on' : ''}`} onClick={() => toggle(w.id)} aria-pressed={favs.includes(w.id)} aria-label="Favoriet"><Heart size={20} strokeWidth={1.75} /></button>
