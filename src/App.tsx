@@ -12,6 +12,7 @@ import { Dictionary, Flashcards } from './screens/Dictionary';
 import { Shiron, NowPlaying, Vinyl } from './screens/Shiron';
 import { useRoute, tabOf, go, type Route } from './lib/router';
 import { store } from './lib/storage';
+import { useReveal, useScrollVar } from './components/Expressive';
 
 const ONBOARD_KEY = 'adama.onboarded.v1';
 
@@ -36,6 +37,8 @@ function Shell() {
   const route = useRoute();
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
+  useScrollVar();
+  useReveal(main, route);
   useEffect(() => {
     window.scrollTo(0, 0);
     if (first.current) { first.current = false; return; }

@@ -6,6 +6,7 @@ import { PHOTOS, type PhotoKey } from '../data/photos';
 import { Photo } from '../components/Photo';
 import { fmtDate } from '../lib/time';
 import { useReducedMotion } from '../lib/motion';
+import { Hero } from '../components/Expressive';
 
 /** Smooth path through points (Catmull-Rom → cubic Bézier). */
 function smooth(pts: { x: number; y: number }[]) {
@@ -65,7 +66,7 @@ function Lightbox({ photos, start, onClose }: { photos: PhotoKey[]; start: numbe
 
 function DayCard({ idx, date, post, onOpen }: { idx: number; date: string; post?: BlogPost; onOpen: (p: PhotoKey[], i: number) => void }) {
   return (
-    <article className={`post ${post ? '' : 'post--empty'}`} id={`dag-${idx + 1}`} data-day={idx} aria-labelledby={`post-${idx}`}>
+    <article className={`post rv ${post ? '' : 'post--empty'}`} id={`dag-${idx + 1}`} data-day={idx} aria-labelledby={`post-${idx}`}>
       <header className="post__head">
         <span className="post__n num">{String(idx + 1).padStart(2, '0')}</span>
         <div>
@@ -128,11 +129,10 @@ export function Blog() {
 
   return (
     <div className="page page--blog">
-      <header className="pagehead">
-        <p className="eyebrow">Demo · fictieve inhoud</p>
-        <h1 className="h1">Reisblog</h1>
-      </header>
-      <div className="blog">
+      <Hero tone="sand" he="יומן מסע" eyebrow="Demo · fictieve inhoud" title="Reisblog">
+        <p className="hero__meta">8 dagen · 6 stops · <span className="hero__pill">1 verslag</span></p>
+      </Hero>
+      <div className="blog overlap">
         <div className="blog__map"><MapView stops={stops} active={activeStop} onPick={pickStop} /></div>
         <div className="blog__list" ref={listRef}>
           {TRIP_DAYS.map((d, i) => <DayCard key={d} idx={i} date={d} post={byDate.get(d)} onOpen={(p, n) => setLb({ photos: p, i: n })} />)}

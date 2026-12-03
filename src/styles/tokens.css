@@ -19,6 +19,10 @@
   --surface-2: #eef1ec;
   --danger: #b4231b;
   --night: #0f1110;
+  --sun: #ffd84d;            /* desert-sun accent: stickers, highlights */
+  --sand: #f2e6d2;
+  --terra: #b8643f;
+  --deep: #005f3b;
 
   --font: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-he: 'Noto Sans Hebrew Variable', 'Noto Sans Hebrew', 'Arial Hebrew', 'David', sans-serif;
