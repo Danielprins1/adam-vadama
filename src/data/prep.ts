@@ -59,7 +59,13 @@ export const FLIGHTS = {
   back: { no: 'LY337', from: 'TLV', to: 'AMS', date: '2027-01-03', dep: null as string | null, arr: '10:15' },
 };
 
-export const PREP_CARDS: { route: 'vluchten' | 'paklijst'; title: string; sub: string; photo: PhotoKey }[] = [
+export const PREP_CARDS: { route: 'vluchten' | 'paklijst' | 'slaapplekken'; title: string; sub: string; photo: PhotoKey }[] = [
   { route: 'paklijst', title: 'Paklijst', sub: 'Max. 23 kg · vink af wat je hebt', photo: 'duinen' },
   { route: 'vluchten', title: 'Vluchtgegevens', sub: 'LY338 · 27 dec · 11:15', photo: 'schemer' },
+  { route: 'slaapplekken', title: 'Slaapplekken', sub: 'Arava en Jeruzalem', photo: 'nacht' },
+];
+
+export const STAYS = [
+  { id: 'arava', name: 'Desert Trails', place: 'Hazeva, Arava', from: '2026-12-27', to: '2027-01-01', address: 'Meshek 85, Hazeva', phone: '+972 3-500-4266', web: 'https://shvilimbamidbar.co.il', maps: 'https://maps.app.goo.gl/861JHyoXTCmrWUYCA?g_st=iwb' },
+  { id: 'jeruzalem', name: 'Prima Royale Hotel', place: 'Jeruzalem', from: '2027-01-01', to: '2027-01-03', address: 'Mendele Mokher Sfarim St 3, Jeruzalem', phone: '+972 2-560-7111', web: 'https://prima.co.il', maps: 'https://maps.app.goo.gl/gJmMM4gk2sp2zJTb9?g_st=iwb' },
 ];

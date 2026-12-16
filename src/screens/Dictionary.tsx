@@ -63,6 +63,7 @@ export function Dictionary() {
               );
             })}
           </ul>
+          <p className="challenge"><strong>Hebrew challenge</strong> Gebruik elke dag minstens één nieuw woord tegen iemand in Israël.</p>
           <section className="sec" aria-labelledby="fav-t">
             <h2 id="fav-t" className="h3">Favorieten</h2>
             {favWords.length ? <ul className="wlist">{favWords.map((w) => <WordRow key={w.id} w={w} fav onFav={() => toggle(w.id)} />)}</ul>
@@ -103,7 +104,7 @@ export function Flashcards({ cat }: { cat: string }) {
         onKeyDown={(e) => { if (e.key === 'ArrowRight') to(i + 1); if (e.key === 'ArrowLeft') to(i - 1); }}>
         <button className={`fc ${flip ? 'is-flipped' : ''}`} onClick={() => setFlip((f) => !f)} aria-label={flip ? `Betekenis: ${w.nl}. Tik om terug te draaien.` : `${w.he}, uitspraak ${w.ph}. Tik om te draaien.`}>
           <span className="fc__face fc__front" aria-hidden={flip}>
-            <span className="fc__he he" lang="he" dir="rtl">{w.he}</span>
+            <span className={`fc__he he ${w.he.length > 9 ? "fc__he--long" : w.he.length > 5 ? "fc__he--mid" : ""}`} lang="he" dir="rtl">{w.he}</span>
             <span className="fc__ph">{w.ph}</span>
             <span className="fc__hint muted small"><RotateCw size={14} strokeWidth={1.75} aria-hidden /> Tik om te draaien</span>
           </span>

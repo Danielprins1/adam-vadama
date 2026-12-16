@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
  * because every navigation is a real history entry.
  */
 export type Route =
-  | 'home' | 'formulieren' | 'vluchten' | 'paklijst' | 'installeren'
+  | 'home' | 'formulieren' | 'vluchten' | 'paklijst' | 'slaapplekken' | 'installeren'
   | 'agenda' | 'blog' | 'woordenboek' | 'shiron' | 'vinyl' | 'nu-speelt'
   | `woorden-${string}`;
 
@@ -14,7 +14,7 @@ export const TABS = ['home', 'agenda', 'blog', 'woordenboek', 'shiron'] as const
 export type Tab = (typeof TABS)[number];
 
 const PARENT: Record<string, Tab> = {
-  formulieren: 'home', vluchten: 'home', paklijst: 'home', installeren: 'home',
+  formulieren: 'home', vluchten: 'home', paklijst: 'home', slaapplekken: 'home', installeren: 'home',
   vinyl: 'shiron', 'nu-speelt': 'shiron',
 };
 

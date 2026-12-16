@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
-import { FileText, Plane, RotateCcw, Check, Share, SquarePlus, MoreVertical } from 'lucide-react';
+import { FileText, Plane, RotateCcw, Check, Share, SquarePlus, MoreVertical, MapPin, Phone, Globe } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { Photo } from '../components/Photo';
 import { ConfirmDialog } from '../components/Dialog';
-import { FORMS, PACKING, PRACTICAL, FLIGHTS, LUGGAGE } from '../data/prep';
+import { FORMS, PACKING, PRACTICAL, FLIGHTS, LUGGAGE, STAYS } from '../data/prep';
 import { fmtDate } from '../lib/time';
 import { useStored } from '../lib/storage';
 import { useToast } from '../components/Toast';
@@ -69,6 +69,30 @@ export function Flights() {
         <Pass dir="Heenreis" leg={FLIGHTS.out} />
         <Pass dir="Terugreis" leg={FLIGHTS.back} />
       </div>
+    </div>
+  );
+}
+
+export function Stays() {
+  const d = (x: string) => fmtDate(x, { day: 'numeric', month: 'long' });
+  return (
+    <div className="page page--sub">
+      <PageHeader title="Slaapplekken" parent="home" eyebrow="Voorbereiding" />
+      <ul className="stays">
+        {STAYS.map((st) => (
+          <li key={st.id} className="stay">
+            <span className="eyebrow">{d(st.from)} t/m {d(st.to)}</span>
+            <h2 className="h3">{st.name}</h2>
+            <p className="muted">{st.place}</p>
+            <p className="small">{st.address}</p>
+            <div className="stay__btns">
+              <a className="btn btn--primary" href={st.maps} target="_blank" rel="noopener noreferrer"><MapPin size={18} strokeWidth={1.75} aria-hidden /> Route</a>
+              <a className="btn btn--ghost" href={`tel:${st.phone.replace(/[^+\d]/g, '')}`}><Phone size={18} strokeWidth={1.75} aria-hidden /> Bellen</a>
+              <a className="btn btn--ghost" href={st.web} target="_blank" rel="noopener noreferrer"><Globe size={18} strokeWidth={1.75} aria-hidden /> Website</a>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

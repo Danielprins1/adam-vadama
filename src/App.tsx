@@ -5,7 +5,7 @@ import { PlayerProvider, MiniPlayer } from './components/Player';
 import { Splash } from './screens/Splash';
 import { Welcome } from './screens/Welcome';
 import { Home } from './screens/Home';
-import { Forms, Flights, Packing, Install } from './screens/Prep';
+import { Forms, Flights, Packing, Stays, Install } from './screens/Prep';
 import { Agenda } from './screens/Agenda';
 import { Blog } from './screens/Blog';
 import { Dictionary, Flashcards } from './screens/Dictionary';
@@ -21,6 +21,7 @@ function Screen({ route }: { route: Route }) {
     case 'formulieren': return <Forms />;
     case 'vluchten': return <Flights />;
     case 'paklijst': return <Packing />;
+    case 'slaapplekken': return <Stays />;
     case 'installeren': return <Install />;
     case 'agenda': return <Agenda />;
     case 'blog': return <Blog />;
