@@ -497,9 +497,22 @@ de Heilige, geprezen zij Hij.`,
   },
 ];
 
-/** Overige liedjes uit het zangboekje: alleen de titel, de tekst staat in het boekje. */
-export const OTHER = [
-  'Al kol ele', 'Ani ve’ata', 'Ein li eretz acheret', 'Erev sjel sjosjaniem', 'Halicha lekesaria (Eli, Eli)',
-  'Jachad', 'Lievkot lecha', 'Mitachat lasjamajiem', 'Oef gozal', 'Prachiem bakane', 'Rikma enosjiet echad',
-  'Salaam', 'Sjier lasjalom', 'Ze hakol biesjvilech', 'Zemer noege', 'Basjana haba’a',
+/** Overige liedjes uit het zangboekje: alleen de titel. `q` is de zoekterm voor tekst en muziek. */
+export const OTHER: { t: string; q: string }[] = [
+  { t: 'Al kol ele', q: 'Al kol eleh' },
+  { t: 'Ani ve’ata', q: 'Ani ve’ata' },
+  { t: 'Ein li eretz acheret', q: 'Ein li eretz acheret' },
+  { t: 'Erev sjel sjosjaniem', q: 'Erev shel shoshanim' },
+  { t: 'Halicha lekesaria (Eli, Eli)', q: 'Eli Eli Halicha lekesaria' },
+  { t: 'Jachad', q: 'Yachad lev el lev niftach' },
+  { t: 'Lievkot lecha', q: 'Livkot lecha' },
+  { t: 'Mitachat lasjamajiem', q: 'Mitachat lashamayim' },
+  { t: 'Oef gozal', q: 'Of gozal' },
+  { t: 'Prachiem bakane', q: 'Prachim bakaneh' },
+  { t: 'Rikma enosjiet echad', q: 'Rikma enoshit achat' },
+  { t: 'Salaam', q: 'Salaam od yavo shalom aleinu' },
+  { t: 'Sjier lasjalom', q: 'Shir lashalom' },
+  { t: 'Ze hakol biesjvilech', q: 'Ze hakol bishvilech' },
+  { t: 'Zemer noege', q: 'Zemer noge' },
+  { t: 'Basjana haba’a', q: 'Bashana haba’a' },
 ];

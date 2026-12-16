@@ -21,8 +21,18 @@ export function SongList() {
         ))}
       </ul>
       <h3 className="h3 other-t">Ook in het zangboekje</h3>
-      <p className="muted small">De tekst van deze liedjes staat in het papieren boekje.</p>
-      <ul className="other">{OTHER.map((t) => <li key={t}>{t}</li>)}</ul>
+      <p className="muted small">De tekst van deze liedjes staat in het papieren boekje. Hier kun je ze opzoeken en beluisteren.</p>
+      <ul className="other">
+        {OTHER.map((o) => (
+          <li key={o.t}>
+            <strong>{o.t}</strong>
+            <span className="other__links">
+              <a href={`https://www.google.com/search?q=${encodeURIComponent(o.q + ' lyrics')}`} target="_blank" rel="noopener noreferrer">Tekst</a>
+              <a href={`https://open.spotify.com/search/${encodeURIComponent(o.q)}`} target="_blank" rel="noopener noreferrer">Spotify</a>
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
