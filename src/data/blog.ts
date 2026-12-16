@@ -33,11 +33,8 @@ const STOPS: BlogStop[] = [
   { id: 's6', label: 'Vertrek', x: 86, y: 30 },
 ];
 
-const POSTS: BlogPost[] = [
-  { day: 1, date: '2026-12-27', stopId: 's1', title: 'Kennismaken', author: 'Fictieve deelnemer',
-    body: 'Vandaag leerden we elkaar beter kennen en deden we samen een groepsactiviteit. Dit is een fictief voorbeeldverslag.',
-    photos: ['arava', 'velden', 'duinen', 'schemer'], demo: true },
-];
+// Verslagen komen hier zodra de madrichiem ze tijdens de reis plaatsen.
+const POSTS: BlogPost[] = [];
 
 const DAY_STOP = ['s1', 's2', 's3', 's3', 's4', 's4', 's5', 's6'];
 

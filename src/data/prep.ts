@@ -1,43 +1,65 @@
 import type { PhotoKey } from './photos';
 
-/** Content from content/voorbereiding.md. Item texts are kept verbatim. */
-export type PackItem = { id: string; label: string };
+export type PackItem = { id: string; label: string; note?: string };
 export type PackCategory = { id: string; title: string; items: PackItem[] };
 
+export const LUGGAGE = { kg: 23, text: 'Je mag één grote koffer van 23 kg meenemen.' };
+
 export const PACKING: PackCategory[] = [
+  { id: 'tassen', title: 'Koffer en rugzak', items: [
+    { id: 'koffer', label: 'Grote koffer (max. 23 kg)' },
+    { id: 'rugzak', label: 'Rugzak voor ontbijt en benodigdheden' },
+    { id: 'bidon', label: 'Bidon / waterfles' },
+  ] },
   { id: 'kleding', title: 'Kleding', items: [
-    { id: 'lagen', label: 'Kleding in meerdere lagen (temperaturen in de Arava wisselen sterk)' },
-    { id: 'hoodies', label: 'Hoodies en vesten met capuchon' },
+    { id: 'shirts', label: 'T-shirts' },
+    { id: 'truien', label: 'Truien en hoodies' },
+    { id: 'vest', label: 'Vest of jas', note: 'Het verschil tussen dag en nacht is groot in de Arava' },
     { id: 'broeken', label: 'Lange broeken, liefst geen jeans' },
-    { id: 'vies', label: 'Comfortabele kleding die vies mag worden' },
+    { id: 'vies', label: 'Kleding die vies mag worden' },
+    { id: 'ondergoed', label: 'Ondergoed en sokken' },
+    { id: 'zwem', label: 'Zwemkleding' },
+    { id: 'shabbat', label: 'Shabbat-kleding (net)' },
+    { id: 'kippah', label: 'Kippah (voor de jongens)' },
   ] },
   { id: 'schoenen', title: 'Schoenen', items: [
     { id: 'sport', label: 'Sportschoenen' },
     { id: 'werk', label: 'Stevige, gesloten werkschoenen' },
   ] },
-  { id: 'onderweg', title: 'Tas en fles', items: [
-    { id: 'rugzak', label: 'Eenvoudige rugzak voor ontbijt en benodigdheden' },
-    { id: 'fles', label: 'Herbruikbare waterfles' },
-  ] },
   { id: 'verzorging', title: 'Verzorging', items: [
-    { id: 'douche', label: 'Douchegel en shampoo (niet aanwezig)' },
-    { id: 'zon', label: 'Zonnebrand' },
+    { id: 'toilet', label: 'Toiletartikelen' },
+    { id: 'douche', label: 'Douchegel en shampoo', note: 'Niet aanwezig op de kibboets' },
+    { id: 'handdoeken', label: 'Handdoeken' },
+    { id: 'zonnebrand', label: 'Zonnebrand' },
+    { id: 'zonnebril', label: 'Zonnebril' },
+    { id: 'lenzen', label: 'Lenzen of bril' },
+    { id: 'medicijnen', label: 'Medicijnen' },
+  ] },
+  { id: 'overig', title: 'Overig', items: [
+    { id: 'oplader', label: 'Oplader' },
+    { id: 'snack', label: 'Favoriete Nederlandse snack' },
   ] },
 ];
 
 export const PRACTICAL = [
+  'Je mag één grote koffer van 23 kg meenemen',
   'Wassen is mogelijk',
   'Werkmateriaal wordt verstrekt',
-  'Laat dure kleding en rugzakken thuis',
+  'Laat dure kleding thuis',
 ];
 
 export const FORMS = [
-  { id: 'registratie', title: 'Registratie', body: 'Aanmelding voor de reis. De link naar het formulier volgt.' },
-  { id: 'beeld', title: 'Foto- en videotoestemming', body: 'Toestemming voor het gebruik van foto’s en video. De link naar het formulier volgt.' },
+  { id: 'registratie', title: 'Registratie', body: 'Aanmelding voor de reis.' },
+  { id: 'beeld', title: 'Foto- en videotoestemming', body: 'Toestemming voor het gebruik van foto’s en video.' },
 ];
 
-export const PREP_CARDS: { route: 'formulieren' | 'vluchten' | 'paklijst'; title: string; sub: string; photo: PhotoKey }[] = [
-  { route: 'formulieren', title: 'Formulieren', sub: 'Links volgen', photo: 'velden' },
-  { route: 'vluchten', title: 'Vluchtgegevens', sub: 'Nog te bevestigen', photo: 'schemer' },
-  { route: 'paklijst', title: 'Paklijst', sub: 'Vink af wat je hebt', photo: 'duinen' },
+export const FLIGHTS = {
+  gather: { time: '08:30', where: 'Bij de check-in van El Al', date: '2026-12-27' },
+  out: { no: 'LY338', from: 'AMS', to: 'TLV', date: '2026-12-27', dep: '11:15', arr: null as string | null },
+  back: { no: 'LY337', from: 'TLV', to: 'AMS', date: '2027-01-03', dep: null as string | null, arr: '10:15' },
+};
+
+export const PREP_CARDS: { route: 'vluchten' | 'paklijst'; title: string; sub: string; photo: PhotoKey }[] = [
+  { route: 'paklijst', title: 'Paklijst', sub: 'Max. 23 kg · vink af wat je hebt', photo: 'duinen' },
+  { route: 'vluchten', title: 'Vluchtgegevens', sub: 'LY338 · 27 dec · 11:15', photo: 'schemer' },
 ];

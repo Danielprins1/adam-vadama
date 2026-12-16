@@ -19,12 +19,12 @@ import wadiL from '../assets/photos/wadi-1600.webp';
 export type Photo = { s: string; l: string; alt: string; tone: string };
 
 export const PHOTOS = {
-  arava: { s: aravaS, l: aravaL, alt: 'Woestijnbergen bij zonsopgang (placeholderbeeld)', tone: '#c98a6c' },
-  schemer: { s: schemerS, l: schemerL, alt: 'Bergruggen in de schemering (placeholderbeeld)', tone: '#7a6a8c' },
-  nacht: { s: nachtS, l: nachtL, alt: 'Sterrenhemel boven de bergen (placeholderbeeld)', tone: '#1d2440' },
-  velden: { s: veldenS, l: veldenL, alt: 'Groene akkers met bergen aan de horizon (placeholderbeeld)', tone: '#4f7a36' },
-  duinen: { s: duinenS, l: duinenL, alt: 'Zandduinen in zacht licht (placeholderbeeld)', tone: '#d29f70' },
-  wadi: { s: wadiS, l: wadiL, alt: 'Rotsachtig dal in de ochtend (placeholderbeeld)', tone: '#a07a58' },
+  arava: { s: aravaS, l: aravaL, alt: 'Woestijnbergen bij zonsopgang', tone: '#c98a6c' },
+  schemer: { s: schemerS, l: schemerL, alt: 'Bergruggen in de schemering', tone: '#7a6a8c' },
+  nacht: { s: nachtS, l: nachtL, alt: 'Sterrenhemel boven de bergen', tone: '#1d2440' },
+  velden: { s: veldenS, l: veldenL, alt: 'Groene akkers met bergen aan de horizon', tone: '#4f7a36' },
+  duinen: { s: duinenS, l: duinenL, alt: 'Zandduinen in zacht licht', tone: '#d29f70' },
+  wadi: { s: wadiS, l: wadiL, alt: 'Rotsachtig dal in de ochtend', tone: '#a07a58' },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof PHOTOS;

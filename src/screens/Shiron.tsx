@@ -1,16 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, Play, SkipBack, SkipForward, Shuffle, Disc3, ListMusic, Info } from 'lucide-react';
+import { Search, Play, SkipBack, SkipForward, Shuffle, Disc3, ListMusic } from 'lucide-react';
 import { music, type Track } from '../data/music';
 import { Cover, usePlayer } from '../components/Player';
 import { PageHeader } from '../components/PageHeader';
 import { go } from '../lib/router';
 import { useReducedMotion } from '../lib/motion';
-
-function DemoBanner() {
-  return (
-    <p className="banner"><Info size={16} strokeWidth={1.75} aria-hidden /> Demo — nog geen Spotify-koppeling, audio of songteksten. Titels, artiesten en covers volgen.</p>
-  );
-}
 
 export function Shiron() {
   const { tracks, current, setCurrent } = usePlayer();
@@ -27,14 +21,20 @@ export function Shiron() {
           <p className="eyebrow"><span lang="he" dir="rtl">שירון</span> · liedjesboek</p>
           <h1 className="h1">Shiron</h1>
         </div>
-        <button className="btn btn--ghost" onClick={() => go('vinyl')}><Disc3 size={18} strokeWidth={1.75} aria-hidden /> Vinyl-modus</button>
+        {tracks.length > 0 && <button className="btn btn--ghost" onClick={() => go('vinyl')}><Disc3 size={18} strokeWidth={1.75} aria-hidden /> Vinyl-modus</button>}
       </header>
+      {tracks.length === 0 ? (
+        <div className="soon">
+          <Disc3 size={40} strokeWidth={1.5} aria-hidden />
+          <h2 className="h2">De liedjes komen eraan</h2>
+          <p className="muted">Hier vind je straks de liedjes van de reis, met teksten in het Hebreeuws, fonetisch en in het Nederlands.</p>
+        </div>
+      ) : (<>
       <label className="search glass">
         <Search size={18} strokeWidth={1.75} aria-hidden />
         <span className="sr-only">Zoek een lied</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek een lied" autoComplete="off" />
       </label>
-      <DemoBanner />
 
       {!q.trim() && (
         <section className="sec" aria-labelledby="rec-t">
@@ -70,6 +70,7 @@ export function Shiron() {
           </ol>
         ) : <p className="empty">Geen liedjes gevonden.</p>}
       </section>
+      </>)}
     </div>
   );
 }
@@ -80,7 +81,12 @@ export function NowPlaying() {
   const [mode, setMode] = useState<LyricMode>('he');
   const t = current ?? tracks[0];
   useEffect(() => { if (!current && tracks[0]) setCurrent(tracks[0].id); }, [current, tracks, setCurrent]);
-  if (!t) return null;
+  if (!t) return (
+    <div className="page page--sub">
+      <PageHeader title="Shiron" parent="shiron" />
+      <p className="empty">De liedjes komen eraan.</p>
+    </div>
+  );
   const idx = tracks.findIndex((x) => x.id === t.id);
   const step = (d: number) => setCurrent(tracks[(idx + d + tracks.length) % tracks.length].id);
   const modes: { k: LyricMode; l: string }[] = [{ k: 'he', l: 'Hebreeuws' }, { k: 'ph', l: 'Fonetisch' }, { k: 'nl', l: 'Nederlands' }];
@@ -97,12 +103,12 @@ export function NowPlaying() {
           </div>
           <div className="np__bar" aria-disabled="true" aria-label="Voortgang niet beschikbaar zonder afspeelbron">
             <span className="np__track"><span /></span>
-            <span className="np__times num muted small"><span>–:––</span><span>Geen afspeelbron (demo)</span><span>–:––</span></span>
+            <span className="np__times num muted small"><span>–:––</span><span>Nog niet beschikbaar</span><span>–:––</span></span>
           </div>
           <div className="np__ctrl glass">
             <button className="icon-btn icon-btn--lg" onClick={() => shuffle()} aria-label="Shuffle: kies een willekeurig aanbevolen lied"><Shuffle size={20} strokeWidth={1.75} /></button>
             <button className="icon-btn icon-btn--lg" onClick={() => step(-1)} aria-label="Vorige"><SkipBack size={22} strokeWidth={1.75} /></button>
-            <button className="play" onClick={play} aria-label="Afspelen (nog niet gekoppeld)"><Play size={28} strokeWidth={2} /></button>
+            <button className="play" onClick={play} aria-label="Afspelen"><Play size={28} strokeWidth={2} /></button>
             <button className="icon-btn icon-btn--lg" onClick={() => step(1)} aria-label="Volgende"><SkipForward size={22} strokeWidth={1.75} /></button>
             <button className="icon-btn icon-btn--lg" onClick={() => go('vinyl')} aria-label="Vinyl-modus"><Disc3 size={20} strokeWidth={1.75} /></button>
           </div>
@@ -204,7 +210,7 @@ export function Vinyl() {
       </PageHeader>
 
       <div className={`vinyl ${stage !== 'idle' ? 'has-stage' : ''}`}>
-        <div className="vs" ref={scroller} aria-label="Hoezen — scroll en kies een plaat" role="list" tabIndex={0}>
+        <div className="vs" ref={scroller} aria-label="Hoezen: scroll en kies een plaat" role="list" tabIndex={0}>
           <div className="vs__pad" aria-hidden />
           {list.map((t) => (
             <div className="vs__item" role="listitem" key={t.id}>

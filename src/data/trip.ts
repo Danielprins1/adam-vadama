@@ -5,7 +5,7 @@ import { zoned } from '../lib/time';
  * we count down to the start of 27 December in Europe/Amsterdam.
  * Set DEPARTURE_TIME to e.g. { h: 6, min: 15 } once confirmed.
  */
-const DEPARTURE_TIME = null as { h: number; min: number } | null;
+const DEPARTURE_TIME = { h: 11, min: 15 } as { h: number; min: number } | null; // LY338
 
 export const TRIP = {
   name: 'Adam v’Adama',

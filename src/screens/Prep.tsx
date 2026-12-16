@@ -3,7 +3,8 @@ import { FileText, Plane, RotateCcw, Check, Share, SquarePlus, MoreVertical } fr
 import { PageHeader } from '../components/PageHeader';
 import { Photo } from '../components/Photo';
 import { ConfirmDialog } from '../components/Dialog';
-import { FORMS, PACKING, PRACTICAL } from '../data/prep';
+import { FORMS, PACKING, PRACTICAL, FLIGHTS, LUGGAGE } from '../data/prep';
+import { fmtDate } from '../lib/time';
 import { useStored } from '../lib/storage';
 import { useToast } from '../components/Toast';
 
@@ -12,7 +13,7 @@ export function Forms() {
   return (
     <div className="page page--sub">
       <PageHeader title="Formulieren" parent="home" eyebrow="Voorbereiding" />
-      <p className="lede">Hier vind je straks de formulieren die vóór vertrek ingevuld moeten worden. In deze demo worden geen gegevens verzameld.</p>
+      <p className="lede">Deze formulieren moeten vóór vertrek ingevuld zijn.</p>
       <ul className="list">
         {FORMS.map((f) => (
           <li key={f.id} className="row">
@@ -30,37 +31,43 @@ export function Forms() {
 }
 
 const TBC = 'Nog te bevestigen';
-function Pass({ dir, date }: { dir: 'Heenreis' | 'Terugreis'; date: string }) {
+type Leg = { no: string; from: string; to: string; date: string; dep: string | null; arr: string | null };
+function Pass({ dir, leg }: { dir: 'Heenreis' | 'Terugreis'; leg: Leg }) {
+  const date = fmtDate(leg.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
   return (
-    <article className="pass" aria-label={`${dir}, ${date}`}>
+    <article className="pass" aria-label={`${dir}, vlucht ${leg.no}, ${date}`}>
       <header className="pass__head">
         <span className="pass__dir"><Plane size={18} strokeWidth={1.75} aria-hidden style={dir === 'Terugreis' ? { transform: 'scaleX(-1)' } : undefined} />{dir}</span>
         <span className="pass__date">{date}</span>
       </header>
       <div className="pass__route">
-        <div><span className="pass__code" aria-label={`Vertrek: ${TBC}`}>– – –</span><span className="pass__lab">Van · {TBC}</span></div>
+        <div><span className="pass__code pass__code--on">{leg.from}</span><span className="pass__lab">{leg.from === 'AMS' ? 'Amsterdam' : 'Tel Aviv'}</span></div>
         <span className="pass__line" aria-hidden><Plane size={16} strokeWidth={1.75} /></span>
-        <div className="ta-end"><span className="pass__code" aria-label={`Aankomst: ${TBC}`}>– – –</span><span className="pass__lab">Naar · {TBC}</span></div>
+        <div className="ta-end"><span className="pass__code pass__code--on">{leg.to}</span><span className="pass__lab">{leg.to === 'AMS' ? 'Amsterdam' : 'Tel Aviv'}</span></div>
       </div>
       <div className="pass__tear" aria-hidden />
       <dl className="pass__grid">
-        <div><dt>Vlucht</dt><dd>{TBC}</dd></div>
-        <div><dt>Vertrek</dt><dd>{TBC}</dd></div>
-        <div><dt>Aankomst</dt><dd>{TBC}</dd></div>
-        <div><dt>Status</dt><dd>{TBC}</dd></div>
+        <div><dt>Vlucht</dt><dd className="num">{leg.no} · El Al</dd></div>
+        <div><dt>Vertrek</dt><dd className="num">{leg.dep ?? TBC}</dd></div>
+        <div><dt>Aankomst</dt><dd className="num">{leg.arr ?? TBC}</dd></div>
+        <div><dt>Tijden</dt><dd>Lokale tijd</dd></div>
       </dl>
     </article>
   );
 }
 
 export function Flights() {
+  const g = FLIGHTS.gather;
   return (
     <div className="page page--sub">
       <PageHeader title="Vluchtgegevens" parent="home" eyebrow="Voorbereiding" />
-      <p className="lede">Zodra de vluchten bevestigd zijn verschijnen hier de details. Er wordt geen live status getoond.</p>
+      <div className="gather">
+        <span className="gather__time num">{g.time}</span>
+        <span className="gather__txt"><strong>Verzamelen op Schiphol</strong><span className="muted">{g.where}, {fmtDate(g.date, { weekday: 'long', day: 'numeric', month: 'long' })}</span></span>
+      </div>
       <div className="passes">
-        <Pass dir="Heenreis" date="zo 27 dec 2026" />
-        <Pass dir="Terugreis" date="zo 3 jan 2027" />
+        <Pass dir="Heenreis" leg={FLIGHTS.out} />
+        <Pass dir="Terugreis" leg={FLIGHTS.back} />
       </div>
     </div>
   );
@@ -85,7 +92,7 @@ export function Packing() {
           </div>
           <div>
             <strong>{pct === 100 ? 'Alles ingepakt' : 'Ingepakt'}</strong>
-            <span className="muted small">Bewaard op dit apparaat, niet gedeeld.</span>
+            <span className="muted small">{LUGGAGE.text}</span>
           </div>
         </div>
       </div>
@@ -101,7 +108,7 @@ export function Packing() {
                 <label key={it.id} className={`check ${on ? 'is-on' : ''}`}>
                   <input type="checkbox" checked={on} onChange={() => toggle(it.id)} />
                   <span className="check__box" aria-hidden><Check size={16} strokeWidth={2.5} /></span>
-                  <span className="check__label">{it.label}</span>
+                  <span className="check__label">{it.label}{it.note && <span className="check__note">{it.note}</span>}</span>
                 </label>
               );
             })}

@@ -75,7 +75,6 @@ export function Home() {
     <div className="page page--home">
       <header className="home__top">
         <Logo size={44} markOnly title="JNF" />
-        <span className="chip">Demo</span>
       </header>
 
       <div className="home__hero">
@@ -97,11 +96,11 @@ export function Home() {
             <a key={c.route} href={'#' + c.route} className="prep" onClick={(e) => { e.preventDefault(); go(c.route); }}>
               <Photo k={c.photo} sizes="(min-width: 900px) 320px, 72vw" className="prep__img" alt="" />
               <span className="prep__shade" aria-hidden />
-              <span className="prep__text glass glass--photo">
+              <span className="prep__text">
                 <span className="prep__title">{c.title}</span>
                 <span className="prep__sub">{c.sub}</span>
               </span>
-              <span className="prep__go glass" aria-hidden><ArrowUpRight size={18} strokeWidth={1.75} /></span>
+              <span className="prep__go" aria-hidden><ArrowUpRight size={18} strokeWidth={1.75} /></span>
             </a>
           ))}
         </div>

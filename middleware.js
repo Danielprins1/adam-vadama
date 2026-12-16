@@ -38,7 +38,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 function loginPage(error, nextPath) {
   return `<!doctype html><html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d0f0e" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/icons/favicon.svg"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <title>Adam v’Adama · Inloggen</title>
@@ -60,6 +60,7 @@ input{width:100%;height:52px;border-radius:16px;border:1.5px solid #d6d9d4;paddi
 input:focus{outline:none;border-color:#00794b;box-shadow:0 0 0 3px rgba(0,121,75,.18)}
 button{height:52px;border:0;border-radius:999px;background:#121412;color:#fff;font:inherit;font-weight:600;font-size:17px;cursor:pointer}
 button:active{transform:scale(.97)}
+@media (prefers-color-scheme:dark){body{color:#eef1ee;background-color:#0d0f0e}p{color:#9aa19b}form{background:linear-gradient(165deg,rgba(40,44,41,.7),rgba(30,33,31,.5));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 36px rgba(0,0,0,.5)}input{background:#171a18;border-color:#3a3f3b;color:#eef1ee}button{background:#eef1ee;color:#0d0f0e}.err{color:#ff8a80}}
 .err{color:#b4231b;font-weight:600;font-size:14px}
 </style></head><body><main>
 <img src="/icons/icon-192.png" alt="JNF">

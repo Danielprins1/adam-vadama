@@ -77,7 +77,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
           </mask>
         </defs>
         <g mask="url(#starhole)">
-          <rect width={vp.w} height={vp.h} fill="#fff" />
+          <rect width={vp.w} height={vp.h} fill="var(--bg)" />
           <g ref={group} transform={tf(0.94)} fill="var(--brand)" style={{ opacity: 'var(--logo-o, 0)' }}>
             {Object.entries(LOGO_PATHS).map(([k, d]) => <path key={k} d={d} />)}
           </g>

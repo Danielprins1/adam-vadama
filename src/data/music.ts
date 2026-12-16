@@ -26,16 +26,13 @@ export interface MusicProvider {
   pause(): Promise<void>;
 }
 
-const TRACKS: Track[] = [
-  { id: 'lied-01', title: 'Lied 01', artist: null, cover: { bg: '#02AE6E', fg: '#F2EFE6', shape: 'drop' }, spotifyUrl: null, lyrics: null, recommended: true },
-  { id: 'lied-02', title: 'Lied 02', artist: null, cover: { bg: '#C98A6C', fg: '#1B1B19', shape: 'leaf' }, spotifyUrl: null, lyrics: null, recommended: true },
-  { id: 'lied-03', title: 'Lied 03', artist: null, cover: { bg: '#1D2440', fg: '#E9C46A', shape: 'pair' }, spotifyUrl: null, lyrics: null, recommended: true },
-];
+// Liedjes worden hier toegevoegd zodra titels, artiesten en rechten bekend zijn.
+const TRACKS: Track[] = [];
 
 export class DemoMusicProvider implements MusicProvider {
   readonly id = 'demo';
   readonly canPlay = false;
-  readonly label = 'Demo — afspelen nog niet gekoppeld';
+  readonly label = 'Afspelen nog niet gekoppeld';
   async list() { return TRACKS; }
   async search(q: string) {
     const n = q.trim().toLowerCase();

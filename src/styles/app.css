@@ -170,7 +170,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .prep__text { position: absolute; left: 18px; right: 18px; bottom: 18px; color: #fff; display: grid; gap: 2px; transform: translate3d(calc(var(--px, 0px) * -.25), 0, 0); }
 .prep__title { font-size: 24px; font-weight: 650; letter-spacing: -.025em; }
 .prep__sub { font-size: 14px; opacity: .88; }
-.prep__go { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
+.prep__go { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #121412; background: #fff; }
 
 .ticks { display: grid; gap: 10px; margin-top: 12px; }
 .ticks li { display: flex; gap: 10px; align-items: flex-start; }
@@ -715,8 +715,6 @@ button.day.is-today::after { content: ''; position: absolute; bottom: 5px; width
 /* photo cards: frosted caption plate + stronger parallax */
 .prep__img { inset: -80px; width: calc(100% + 160px); height: calc(100% + 160px);
   transform: translate3d(calc(var(--px, 0px) + var(--tilt, 0px)), var(--py, 0px), 0) scale(var(--ps, 1.06)); }
-.prep__text { left: 10px; right: 10px; bottom: 10px; padding: 12px 14px; border-radius: 20px; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.25); transform: translate3d(calc(var(--px, 0px) * -.12), 0, 0); }
-.prep__go { --lg-tint: rgba(255,255,255,.5); }
 
 /* agenda sheet as glass over the calendar */
 .sheet.glass-sheet { --lg-tint: rgba(255,255,255,.72); --lg-tint-2: rgba(255,255,255,.58); --lg-shadow: 0 -14px 44px rgba(18,20,18,.16); background: linear-gradient(175deg, var(--lg-tint), var(--lg-tint-2)); }
@@ -738,3 +736,127 @@ button.day.is-today::after { content: ''; position: absolute; bottom: 5px; width
 .jcard.glass { background: linear-gradient(165deg, rgba(255,255,255,.16), rgba(10,16,22,.55)); }
 .story__more.glass { background: linear-gradient(165deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); }
 .mini.glass { --lg-tint: rgba(255,255,255,.5); }
+
+
+/* ============ Countdown v2: split-flaps + flight path ============ */
+.cd2 { padding-block: 14px 4px; }
+.cd2__eyebrow { font-size: 14px; font-weight: 650; color: var(--green); }
+.cd2__row { display: flex; align-items: center; gap: clamp(14px, 4.5vw, 32px); margin-top: 8px; }
+.cd2__date { display: grid; line-height: .8; font-weight: 740; letter-spacing: -.06em; flex: none; }
+.cd2__day { font-size: clamp(88px, 27vw, 150px); }
+.cd2__mon { font-size: clamp(50px, 15.5vw, 86px); font-weight: 300; letter-spacing: -.03em; color: var(--green); margin-top: 8px; }
+.cd2__flaps { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; max-width: 300px; }
+.cd2__state { font-size: 20px; font-weight: 600; max-width: 16ch; }
+.flap { display: grid; gap: 5px; justify-items: center; }
+.flap__card { position: relative; width: 100%; height: clamp(58px, 17vw, 84px); border-radius: 14px; background: var(--flap-bg); color: var(--flap-ink);
+  display: grid; place-items: center; overflow: hidden; perspective: 400px; box-shadow: 0 8px 18px -10px rgba(0,0,0,.5); }
+.flap--accent .flap__card { background: var(--green); color: #fff; }
+.flap__num { font-size: clamp(30px, 9.6vw, 46px); font-weight: 720; letter-spacing: -.03em; animation: flip .5s cubic-bezier(.3, 1.4, .5, 1); transform-origin: 50% 50%; backface-visibility: hidden; }
+.flap__seam { position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--flap-seam); }
+.flap__card::before { content: ''; position: absolute; inset: 0 0 50% 0; background: linear-gradient(rgba(255,255,255,.07), rgba(255,255,255,0)); pointer-events: none; }
+.flap__lab { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+@keyframes flip { 0% { transform: rotateX(-88deg); opacity: .2; } 60% { opacity: 1; } 100% { transform: rotateX(0); } }
+
+.route { --prog: 0; display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 14px 16px; border-radius: 18px; background: var(--surface); }
+.route__end { display: grid; line-height: 1.15; flex: none; }
+.route__end strong { font-size: 18px; font-weight: 740; letter-spacing: .02em; }
+.route__end span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.route__end--to { text-align: end; }
+.route__track { position: relative; flex: 1; height: 24px; }
+.route__track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--line-2); }
+.route__done { position: absolute; left: 0; top: calc(50% - 1px); height: 2px; width: calc(var(--prog) * 100%); background: var(--green); border-radius: 2px; }
+.route__plane { position: absolute; top: 50%; left: calc(var(--prog) * 100%); transform: translate(-50%, -50%) rotate(45deg); color: var(--green); animation: bob 2.6s ease-in-out infinite; display: grid; }
+@keyframes bob { 50% { translate: 0 -3px; } }
+
+/* ============ Reisblog: day feed ============ */
+.days { display: grid; gap: 12px; padding-bottom: 12px; }
+.dcard__btn { position: relative; display: block; width: 100%; min-height: 132px; border-radius: 26px; overflow: hidden; text-align: start; background: var(--surface); color: var(--ink); isolation: isolate; transition: transform .45s var(--spring); }
+button.dcard__btn:active { transform: scale(.98); }
+.dcard--post .dcard__btn { min-height: 260px; color: #fff; }
+.dcard__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.dcard__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(0,0,0,0) 35%, rgba(0,0,0,.66)); }
+.dcard__n { position: absolute; right: 18px; top: 6px; font-size: 76px; font-weight: 780; letter-spacing: -.06em; line-height: 1; color: var(--line); }
+.dcard--post .dcard__n { color: rgba(255,255,255,.28); }
+.dcard__txt { position: absolute; left: 20px; right: 20px; bottom: 18px; display: grid; gap: 4px; }
+.dcard__date { font-size: 13px; font-weight: 600; opacity: .75; }
+.dcard__date::first-letter { text-transform: uppercase; }
+.dcard__title { font-size: 24px; font-weight: 720; letter-spacing: -.03em; line-height: 1.1; }
+.dcard__meta { display: flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; opacity: .8; }
+.dcard--soon .dcard__meta { color: var(--muted); opacity: 1; }
+.dcard__go { position: absolute; top: 14px; left: 14px; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #121412; display: grid; place-items: center; }
+.dcard.is-today .dcard__btn { box-shadow: inset 0 0 0 2.5px var(--green); }
+.storywrap { position: fixed; inset: 0; z-index: 60; background: #000; }
+.storywrap .story { top: 0; border-radius: 0; }
+.storywrap__back { position: absolute; z-index: 70; top: calc(var(--safe-t) + 26px); left: 14px; }
+.storywrap .story__bars { top: calc(var(--safe-t) + 10px); left: 70px; }
+@media (min-width: 900px) { .days { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) {
+  .storywrap { left: 260px; background: rgba(0,0,0,.6); }
+  .storywrap .story { left: 50%; right: auto; width: min(480px, 90%); margin-left: max(-240px, -45%); top: 20px; bottom: 20px; border-radius: 28px; }
+  .storywrap__back { left: 24px; top: 24px; }
+  .storywrap .story__bars { left: 18px; }
+}
+
+/* ============ Flights + packing extras ============ */
+.gather { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 22px; background: var(--green); color: #fff; margin-bottom: 16px; }
+.gather__time { flex: none; font-size: 40px; font-weight: 760; letter-spacing: -.04em; line-height: 1; }
+.gather__txt { display: grid; }
+.gather__txt .muted { color: rgba(255,255,255,.85); font-size: 14px; }
+.pass__code--on { color: var(--ink); }
+.check__note { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.soon { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 56px 20px; border-radius: 28px; background: var(--surface); margin-top: 8px; color: var(--ink); }
+.soon svg { color: var(--green); }
+.soon p { max-width: 34ch; }
+
+:root { --flap-bg: #121412; --flap-ink: #fff; --flap-seam: rgba(255,255,255,.14); }
+@media (prefers-reduced-motion: reduce) { .flap__num, .route__plane { animation: none; } }
+
+/* =====================================================================
+   DARK MODE — follows the phone's setting automatically
+   ===================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d0f0e; --ink: #eef1ee; --ink-2: #c9cec9; --muted: #9aa19b;
+    --line: #262a27; --line-2: #3a3f3b; --surface: #171a18; --surface-2: #1f2320;
+    --green: #1fbf83; --green-ink: #7fe0b7; --green-tint: #11291f; --green-tint-2: #173628;
+    --flap-bg: #f1f3f0; --flap-ink: #121412; --flap-seam: rgba(0,0,0,.12);
+    --shadow-1: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35);
+    --shadow-float: 0 10px 34px rgba(0,0,0,.5);
+  }
+  .glass, .glass-btn, .glass-sheet {
+    --lg-tint: rgba(40,44,41,.62); --lg-tint-2: rgba(30,33,31,.42);
+    --lg-rim: rgba(255,255,255,.28); --lg-rim-2: rgba(255,255,255,.06); --lg-sheen: rgba(255,255,255,.12);
+    --lg-shadow: 0 12px 34px rgba(0,0,0,.55);
+  }
+  .nav { --lg-tint: rgba(36,40,37,.66); --lg-tint-2: rgba(24,27,25,.5); }
+  .nav__btn { color: var(--ink-2); }
+  .nav__dot { background: #00794b; }
+  .btn--primary, .mini__play, .play { background: var(--ink); color: #0d0f0e; }
+  .btn--primary:hover { background: #fff; }
+  .chip--concept { background: #3a3116; color: #f3d98a; }
+  .pass, .fc__front, .daypanel, .dialog, .howto, .row { background: var(--surface); border-color: var(--line); }
+  .pass__line svg { background: var(--surface); }
+  .pass__tear { background: radial-gradient(circle at 0 50%, var(--bg) 10px, transparent 10.5px), radial-gradient(circle at 100% 50%, var(--bg) 10px, transparent 10.5px); }
+  .pass__head { color: var(--green-ink); }
+  .ring::before { background: var(--surface); }
+  .day--off { color: #4a504b; }
+  .day__fest { background: var(--surface-2); }
+  .tl__dot--open { background: var(--bg); }
+  .sheet.glass-sheet { --lg-tint: rgba(23,26,24,.86); --lg-tint-2: rgba(18,20,19,.78); }
+  .strip__day { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+  .search.glass { background: var(--surface); }
+  .seg button.is-on { background: var(--surface-2); color: var(--ink); }
+  .welcome { background: var(--bg); }
+  .welcome__art::after { background: linear-gradient(rgba(13,15,14,0), var(--bg) 88%); }
+  .note { background: var(--surface); }
+  .page--cards::before { opacity: .5; }
+  .toast.glass { background: linear-gradient(165deg, rgba(60,64,61,.9), rgba(40,44,41,.85)); }
+  .cat--4 a { background: var(--surface-2); }
+  .install { background: var(--surface); }
+  img { filter: brightness(.92); }
+  /* fills with white text keep the deep green for contrast */
+  .flap--accent .flap__card, .gather, .cat--3 a, .fc__back, .strip__day.is-on, .check.is-on .check__box { background: #00794b; border-color: #00794b; }
+  button.day.is-on { background: var(--ink); color: #0d0f0e; }
+  .dcard__go, .prep__go { background: #f1f3f0; }
+}

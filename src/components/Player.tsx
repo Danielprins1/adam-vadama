@@ -16,7 +16,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => { music.list().then(setTracks); }, []);
   const current = tracks.find((t) => t.id === cur) ?? null;
   const play = async () => {
-    if (!music.canPlay) { toast('Afspelen is nog niet gekoppeld — dit is een demo'); return; }
+    if (!music.canPlay) { toast('Afspelen is nog niet beschikbaar'); return; }
     if (current) await music.play(current.id);
   };
   const shuffle = () => {
@@ -32,7 +32,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 export function Cover({ t, size }: { t: Track; size?: number }) {
   const { bg, fg, shape } = t.cover;
   return (
-    <svg className="cover" viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`Hoes van ${t.title} (placeholder)`}>
+    <svg className="cover" viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`Hoes van ${t.title}`}>
       <rect width="100" height="100" fill={bg} />
       {shape === 'drop' && <path d={LOGO_PATHS.drop} fill={fg} transform="translate(-89.7 -80.1) scale(0.62)" opacity="0.95" />}
       {shape === 'leaf' && <path d={LOGO_PATHS.leafUL} fill={fg} transform="translate(-115.8 -226.4) scale(0.9)" opacity="0.9" />}
@@ -49,10 +49,10 @@ export function MiniPlayer() {
     <div className="mini glass" role="region" aria-label="Mini-speler">
       <button className="mini__open" onClick={() => go('nu-speelt')} aria-label={`Open ${current.title}`}>
         <Cover t={current} size={40} />
-        <span className="mini__txt"><strong>{current.title}</strong><span className="muted small">{current.artist ?? 'Artiest volgt'} · demo</span></span>
+        <span className="mini__txt"><strong>{current.title}</strong><span className="muted small">{current.artist ?? 'Artiest volgt'}</span></span>
       </button>
       <button className="icon-btn" onClick={() => go('vinyl')} aria-label="Vinyl-modus"><Disc3 size={20} strokeWidth={1.75} /></button>
-      <button className="icon-btn mini__play" onClick={play} aria-label="Afspelen (nog niet gekoppeld)"><Play size={18} strokeWidth={2} /></button>
+      <button className="icon-btn mini__play" onClick={play} aria-label="Afspelen"><Play size={18} strokeWidth={2} /></button>
     </div>
   );
 }

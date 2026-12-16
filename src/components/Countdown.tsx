@@ -1,12 +1,28 @@
 import { useEffect, useState } from 'react';
+import { Plane } from 'lucide-react';
 import { TRIP } from '../data/trip';
+import { FLIGHTS } from '../data/prep';
 import { now, tripPhase } from '../lib/time';
 
 const pad = (n: number) => String(n).padStart(2, '0');
+const WINDOW_DAYS = 60; // the little plane starts its journey 60 days before departure
+
+/** Split-flap card: remounts on every new value, which plays the flip. */
+function Flap({ value, label, accent }: { value: string; label: string; accent?: boolean }) {
+  return (
+    <div className={`flap ${accent ? 'flap--accent' : ''}`}>
+      <span className="flap__card" aria-hidden>
+        <span key={value} className="flap__num num">{value}</span>
+        <span className="flap__seam" />
+      </span>
+      <span className="flap__lab">{label}</span>
+    </div>
+  );
+}
 
 /**
- * Big typographic date + live countdown. Tabular figures and fixed-width
- * slots so nothing shifts as the seconds tick.
+ * Departure countdown: big typographic date, split-flap counters that flip
+ * as they change, and a plane that creeps from AMS to TLV as the day nears.
  */
 export function Countdown() {
   const [t, setT] = useState(now);
@@ -18,40 +34,45 @@ export function Countdown() {
   }, []);
   const phase = tripPhase(t);
   const diff = Math.max(0, TRIP.departure() - t);
-  const parts = [
-    { v: Math.floor(diff / 864e5), l: 'dagen' },
-    { v: Math.floor(diff / 36e5) % 24, l: 'uren' },
-    { v: Math.floor(diff / 6e4) % 60, l: 'minuten' },
-    { v: Math.floor(diff / 1e3) % 60, l: 'seconden' },
-  ];
-  const label = phase === 'before' ? (TRIP.departureKnown ? 'Vertrek' : 'Vertrekdag') : phase === 'during' ? 'De reis is begonnen' : 'De reis is afgelopen';
+  const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, m = Math.floor(diff / 6e4) % 60, s = Math.floor(diff / 1e3) % 60;
+  const progress = phase === 'before' ? Math.min(1, Math.max(0, 1 - diff / (WINDOW_DAYS * 864e5))) : 1;
+  const out = FLIGHTS.out;
 
   return (
-    <section className="cd" aria-labelledby="cd-label">
-      <p id="cd-label" className="eyebrow">{label}</p>
-      <div className="cd__row">
-        <p className="cd__date" aria-label="27 december">
-          <span className="cd__day">27</span>
-          <span className="cd__mon">DEC</span>
+    <section className="cd2" aria-labelledby="cd-label">
+      <p id="cd-label" className="cd2__eyebrow">
+        {phase === 'before' ? 'Vertrek over' : phase === 'during' ? 'De reis is begonnen' : 'De reis is afgelopen'}
+      </p>
+
+      <div className="cd2__row">
+        <p className="cd2__date" aria-label="27 december">
+          <span className="cd2__day num">27</span>
+          <span className="cd2__mon">DEC</span>
         </p>
-        <span className="cd__rule" aria-hidden />
         {phase === 'before' ? (
-          <dl className="cd__units" aria-live="off">
-            {parts.map((p) => (
-              <div key={p.l} className="cd__unit">
-                <dt className="sr-only">{p.l}</dt>
-                <dd><span className="cd__num">{p.l === 'dagen' ? p.v : pad(p.v)}</span><span className="cd__lab">{p.l}</span></dd>
-              </div>
-            ))}
-          </dl>
+          <div className="cd2__flaps" aria-hidden>
+            <Flap value={String(d)} label={d === 1 ? 'dag' : 'dagen'} accent />
+            <Flap value={pad(h)} label="uur" />
+            <Flap value={pad(m)} label="min" />
+            <Flap value={pad(s)} label="sec" />
+          </div>
         ) : (
-          <p className="cd__state">{phase === 'during' ? 'Veel plezier — volg het programma in de agenda.' : 'Bedankt voor het meereizen.'}</p>
+          <p className="cd2__state">{phase === 'during' ? 'Veel plezier! Volg het programma in de agenda.' : 'Bedankt voor het meereizen.'}</p>
         )}
       </div>
-      {phase === 'before' && !TRIP.departureKnown && (
-        <p className="cd__note">Vertrektijd volgt — we tellen af tot het begin van 27 december (Nederlandse tijd).</p>
-      )}
-      <p className="sr-only" aria-live="polite">{phase === 'before' ? `Nog ${parts[0].v} dagen tot vertrek` : label}</p>
+
+      <div className="route" style={{ '--prog': progress } as React.CSSProperties}>
+        <span className="route__end"><strong>{out.from}</strong><span className="num">{out.dep}</span></span>
+        <span className="route__track" aria-hidden>
+          <span className="route__done" />
+          <span className="route__plane"><Plane size={20} strokeWidth={2} /></span>
+        </span>
+        <span className="route__end route__end--to"><strong>{out.to}</strong><span>{out.no}</span></span>
+      </div>
+
+      <p className="sr-only" aria-live="polite">
+        {phase === 'before' ? `Nog ${d} dagen en ${h} uur tot vertrek van vlucht ${out.no} om ${out.dep}` : ''}
+      </p>
     </section>
   );
 }

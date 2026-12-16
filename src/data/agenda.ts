@@ -14,7 +14,8 @@ export const AGENDA_STATUS = 'Conceptrooster';
 
 export const AGENDA: AgendaDay[] = [
   { date: '2026-12-27', title: 'Heenreis', items: [
-    { label: 'NTB', title: 'Vertrek Nederland', icon: 'plane' },
+    { label: '08:30', start: '08:30', title: 'Verzamelen bij de check-in van El Al', icon: 'group' },
+    { label: '11:15', start: '11:15', title: 'Vertrek Nederland (LY338)', icon: 'plane' },
     { label: '~21:00', title: 'Aankomst Israël', icon: 'plane' },
     { label: 'Aansluitend', title: 'Transfer naar de kibboets in de Arava; kamers verdelen en zo snel mogelijk slapen', icon: 'bus' },
   ] },
@@ -27,7 +28,7 @@ export const AGENDA: AgendaDay[] = [
     { label: '19:00', start: '19:00', title: 'Avondeten', icon: 'meal' },
     { label: 'Avond', title: 'Programmablok introductie met de Israelische chanichiem (eventueel kampvuur)', icon: 'flame' },
     { label: 'NTB', title: 'Naar de kamers en slapen', icon: 'sleep' },
-  ], note: 'Maaltijden op het grasveld voor de eetzaal. Idee voor peula: De Slimste Mens over Israël, taal en geografie.' },
+  ] },
   { date: '2026-12-29', title: 'Jeeptour', items: [
     { label: '05:00', start: '05:00', title: 'Opstaan; ontbijt en voorbereiding', icon: 'sunrise' },
     { label: 'Ochtend – 12:00', title: 'Werken op de kibboets (groep 1 en 2; o.a. paprika’s plukken)', icon: 'work' },
@@ -58,7 +59,7 @@ export const AGENDA: AgendaDay[] = [
     { label: 'Avond', title: 'Stargazing en goede voornemens', icon: 'star' },
     { label: 'Avond', title: 'Gezamenlijke sikkum (inhoud NTB)', icon: 'group' },
     { label: 'NTB', title: 'Slapen; rekening houden met vroeg vertrek', icon: 'sleep' },
-  ], note: 'Lampionnen waren een idee; kies bij voorkeur LED-lampionnen op de grond vanwege brandgevaar en afval in de woestijn.' },
+  ] },
   { date: '2027-01-01', title: 'Masada en Jeruzalem', festive: 'nieuw', items: [
     { label: 'Zeer vroeg / NTB', title: 'Vertrek kibboets met bagage richting Masada', icon: 'bus' },
     { label: 'Voor zonsopkomst', title: 'Beklimming Masada; op de top bij zonsopkomst', icon: 'mountain' },
@@ -70,7 +71,7 @@ export const AGENDA: AgendaDay[] = [
     { label: '16:15', start: '16:15', title: 'Vertrek naar de Oude Stad voor Kabalat Shabbat', icon: 'walk' },
     { label: 'Avond', title: 'Kabalat Shabbat bij de Kotel', icon: 'flame' },
     { label: 'Avond', title: 'Avondeten in hotel', icon: 'meal' },
-  ], note: 'Nog vastleggen: toegangstijden, busparkeerplaats, zonsopkomst en haalbaarheid vanaf de kibboets. Shuk op vrijdag vóór sluiting voor sjabbat plannen. Haalbaarheid aankomst museum om 11:00 controleren; beide museumonderdelen vóór 12:30 plannen.' },
+  ] },
   { date: '2027-01-02', title: 'Jeruzalem', items: [
     { label: '11:00 (aankijken met de tijd)', start: '11:00', title: 'Start programma: wandeling door de Oude Stad en Joodse wijk; Cardo, plein met menora, Hurva en Tiferet Yisrael (buitenkant).', icon: 'walk' },
     { label: 'Middag', title: 'Lunch: lunchboxen of lunch in de christelijke wijk, afhankelijk van koosjere mogelijkheden.', icon: 'meal' },
@@ -83,6 +84,6 @@ export const AGENDA: AgendaDay[] = [
   { date: '2027-01-03', title: 'Terugreis', items: [
     { label: '02:00', start: '02:00', title: 'Beoogd vertrek naar het vliegveld (bevestigen)', icon: 'bus' },
     { label: '~05:00–06:00', title: 'Vlucht naar Nederland (exacte tijd NTB)', icon: 'plane' },
-    { label: 'NTB', title: 'Aankomst Nederland', icon: 'plane' },
+    { label: '10:15', start: '10:15', title: 'Aankomst Amsterdam (LY337)', icon: 'plane' },
   ] },
 ];

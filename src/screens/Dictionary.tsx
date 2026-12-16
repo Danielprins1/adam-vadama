@@ -68,7 +68,6 @@ export function Dictionary() {
             {favWords.length ? <ul className="wlist">{favWords.map((w) => <WordRow key={w.id} w={w} fav onFav={() => toggle(w.id)} />)}</ul>
               : <p className="empty">Tik op het hartje bij een woord om het hier te bewaren (alleen op dit apparaat).</p>}
           </section>
-          <p className="muted small">Spelling en uitspraak worden nog gecontroleerd vóór publicatie.</p>
         </>
       )}
     </div>

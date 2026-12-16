@@ -105,7 +105,6 @@ function Timeline({ day }: { day: AgendaDay }) {
           );
         })}
       </ol>
-      {day.note && <p className="tl__note">{day.note}</p>}
     </>
   );
 }
