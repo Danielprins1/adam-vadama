@@ -3,7 +3,7 @@ import type { PhotoKey } from './photos';
 /**
  * Data-interface voor het reisblog. Fase 1 gebruikt DemoBlogSource (lokaal,
  * fictief). In fase 2 komt hier een ApiBlogSource die berichten en foto's van
- * de beheeromgeving ophaalt — met server-side autorisatie per foto en
+ * de beheeromgeving ophaalt - met server-side autorisatie per foto en
  * ouderlijke toestemming voor herkenbare beelden.
  */
 export type BlogStop = { id: string; label: string; x: number; y: number };
@@ -23,7 +23,7 @@ export interface BlogSource {
   listPosts(): Promise<BlogPost[]>;
 }
 
-// Fictieve, niet-herleidbare punten op een schematische kaart (0–100 coördinaten).
+// Fictieve, niet-herleidbare punten op een schematische kaart (0-100 coördinaten).
 const STOPS: BlogStop[] = [
   { id: 's1', label: 'Aankomst', x: 18, y: 22 },
   { id: 's2', label: 'Het kamp', x: 40, y: 34 },

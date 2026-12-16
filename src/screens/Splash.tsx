@@ -7,7 +7,7 @@ import { t } from '../i18n';
  * Splash: the original JNF logo on white. The Star of David is negative space in
  * the logo; we turn that exact star (reconstructed from the logo's own edges)
  * into a hole in an SVG mask, then scale everything from the star's exact
- * centre until the hole covers the viewport — you travel through the star into
+ * centre until the hole covers the viewport - you travel through the star into
  * the welcome screen that sits underneath.
  */
 export function Splash({ onDone }: { onDone: () => void }) {

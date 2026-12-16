@@ -134,7 +134,7 @@ export function Blog() {
   return (
     <div className="page page--blog">
       <header className="pagehead">
-        <p className="eyebrow">Adam v’Adama · 27 dec – 3 jan</p>
+        <p className="eyebrow">Adam v’Adama · 27 dec - 3 jan</p>
         <h1 className="h1">Reisblog</h1>
       </header>
 

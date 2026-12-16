@@ -1,4 +1,4 @@
-/** content/voorbeelden.md — spelling en uitspraak controleren vóór publicatie. Geen verzonnen etymologie. */
+/** content/voorbeelden.md - spelling en uitspraak controleren vóór publicatie. Geen verzonnen etymologie. */
 export type Word = { id: string; he: string; ph: string; nl: string; note?: string; cat: string };
 export type WordCategory = { id: string; title: string; he: string };
 

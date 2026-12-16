@@ -63,7 +63,7 @@ export function Shiron() {
                   <span className="track__n num muted">{i + 1}</span>
                   <Cover t={t} size={44} />
                   <span className="track__txt"><strong>{t.title}</strong><span className="muted small">{t.artist ?? 'Artiest volgt'}</span></span>
-                  <span className="muted small num">–:––</span>
+                  <span className="muted small num">-:--</span>
                 </button>
               </li>
             ))}
@@ -103,7 +103,7 @@ export function NowPlaying() {
           </div>
           <div className="np__bar" aria-disabled="true" aria-label="Voortgang niet beschikbaar zonder afspeelbron">
             <span className="np__track"><span /></span>
-            <span className="np__times num muted small"><span>–:––</span><span>Nog niet beschikbaar</span><span>–:––</span></span>
+            <span className="np__times num muted small"><span>-:--</span><span>Nog niet beschikbaar</span><span>-:--</span></span>
           </div>
           <div className="np__ctrl glass">
             <button className="icon-btn icon-btn--lg" onClick={() => shuffle()} aria-label="Shuffle: kies een willekeurig aanbevolen lied"><Shuffle size={20} strokeWidth={1.75} /></button>

@@ -1,5 +1,5 @@
 /**
- * Conceptrooster (Adam_vAdama.pdf, p. 9–11). Teksten letterlijk overgenomen.
+ * Conceptrooster (Adam_vAdama.pdf, p. 9-11). Teksten letterlijk overgenomen.
  * `label` is de tijdsaanduiding zoals in het rooster; `start`/`end` alleen
  * waar een exacte kloktijd bekend is (alleen dan tekenen we een duur).
  */
@@ -31,7 +31,7 @@ export const AGENDA: AgendaDay[] = [
   ] },
   { date: '2026-12-29', title: 'Jeeptour', items: [
     { label: '05:00', start: '05:00', title: 'Opstaan; ontbijt en voorbereiding', icon: 'sunrise' },
-    { label: 'Ochtend – 12:00', title: 'Werken op de kibboets (groep 1 en 2; o.a. paprika’s plukken)', icon: 'work' },
+    { label: 'Ochtend - 12:00', title: 'Werken op de kibboets (groep 1 en 2; o.a. paprika’s plukken)', icon: 'work' },
     { label: '12:00', start: '12:00', title: 'Lunch', icon: 'meal' },
     { label: '15:00-17:00', start: '15:00', end: '17:00', title: 'Jeeptour (duur circa 2 uur; vertrektijd NTB)', icon: 'trip' },
     { label: 'Na jeeptour', title: 'Vrije tijd / rustmoment; electives met Israëlische chanichiem', icon: 'free' },
@@ -41,7 +41,7 @@ export const AGENDA: AgendaDay[] = [
   ] },
   { date: '2026-12-30', title: 'Dode Zee', items: [
     { label: '05:00', start: '05:00', title: 'Opstaan; ontbijt en voorbereiding', icon: 'sunrise' },
-    { label: 'Ochtend – 12:00', title: 'Werken op de kibboets', icon: 'work' },
+    { label: 'Ochtend - 12:00', title: 'Werken op de kibboets', icon: 'work' },
     { label: '12:00', start: '12:00', title: 'Lunch', icon: 'meal' },
     { label: 'Middag', title: 'Bezoek Dode Zee; transfer en duur NTB', icon: 'waves' },
     { label: 'Na terugkomst', title: 'Vrije tijd / gezamenlijk programmablok indien haalbaar', icon: 'free' },
@@ -51,7 +51,7 @@ export const AGENDA: AgendaDay[] = [
   ] },
   { date: '2026-12-31', title: 'Oud en nieuw', festive: 'oud', items: [
     { label: '05:00', start: '05:00', title: 'Opstaan; ontbijt en voorbereiding', icon: 'sunrise' },
-    { label: 'Ochtend – 12:00', title: 'Werken op de kibboets', icon: 'work' },
+    { label: 'Ochtend - 12:00', title: 'Werken op de kibboets', icon: 'work' },
     { label: '12:00', start: '12:00', title: 'Lunch', icon: 'meal' },
     { label: 'Middag', title: 'Arts & crafts-workshop; gezamenlijk programmablok', icon: 'palette' },
     { label: '18:30', start: '18:30', title: 'Avondeten', icon: 'meal' },
@@ -83,7 +83,7 @@ export const AGENDA: AgendaDay[] = [
   ] },
   { date: '2027-01-03', title: 'Terugreis', items: [
     { label: '02:00', start: '02:00', title: 'Beoogd vertrek naar het vliegveld (bevestigen)', icon: 'bus' },
-    { label: '~05:00–06:00', title: 'Vlucht naar Nederland (exacte tijd NTB)', icon: 'plane' },
+    { label: '~05:00-06:00', title: 'Vlucht naar Nederland (exacte tijd NTB)', icon: 'plane' },
     { label: '10:15', start: '10:15', title: 'Aankomst Amsterdam (LY337)', icon: 'plane' },
   ] },
 ];

@@ -1,7 +1,7 @@
 /**
  * Placeholder imagery. These are self-rendered landscape illustrations made for
  * the demo (no rights issues, no people). Replace with licensed photography by
- * swapping the files in src/assets/photos — keep the same keys.
+ * swapping the files in src/assets/photos - keep the same keys.
  */
 import aravaS from '../assets/photos/arava-dawn-800.webp';
 import aravaL from '../assets/photos/arava-dawn-1600.webp';

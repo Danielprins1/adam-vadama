@@ -1,4 +1,4 @@
-/* Adam v'Adama — service worker (fase 1).
+/* Adam v'Adama --- service worker (fase 1).
  * Cachet ALLEEN de publieke demo-shell en statische assets (same-origin GET).
  * Geen API-responses, geen gevoelige content. In fase 2 (met auth) moeten
  * beveiligde routes/foto's hier expliciet worden uitgesloten. */

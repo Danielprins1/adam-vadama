@@ -37,7 +37,7 @@ function usePrepParallax(reduced: boolean) {
   return rail;
 }
 
-/** Optional tilt (device orientation) — only after explicit permission; never essential. */
+/** Optional tilt (device orientation) - only after explicit permission; never essential. */
 function useTilt(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;

@@ -20,7 +20,7 @@ addEventListener('pointermove', (e) => {
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
 
 // PWA: register the service worker only on a real HTTPS origin, top-level window.
-// Sandboxed previews (iframes) don't support it — the app still works as a website.
+// Sandboxed previews (iframes) don't support it - the app still works as a website.
 if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self && import.meta.env.PROD) {
   addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
 }

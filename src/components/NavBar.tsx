@@ -8,7 +8,7 @@ const ICONS = { home: House, agenda: CalendarDays, blog: BookOpen, woordenboek: 
 const LABEL = { home: 'nav.home', agenda: 'nav.agenda', blog: 'nav.blog', woordenboek: 'nav.woordenboek', shiron: 'nav.shiron' } as const;
 
 /**
- * Floating Liquid Glass pill (mobile/tablet) — becomes a glass side rail with
+ * Floating Liquid Glass pill (mobile/tablet) - becomes a glass side rail with
  * labels on desktop. Icons only visually on mobile; names are always exposed
  * to assistive tech. The active circle slides with a spring curve.
  */

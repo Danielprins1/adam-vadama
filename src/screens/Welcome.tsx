@@ -30,7 +30,7 @@ export function Welcome({ entered, onStart }: { entered: boolean; onStart: () =>
         </svg>
       </div>
       <div className="welcome__copy">
-        <p className="eyebrow">27 december 2026 – 3 januari 2027</p>
+        <p className="eyebrow">27 december 2026 - 3 januari 2027</p>
         <h1 id="welcome-title" className="display">{t('welcome.title')}</h1>
         <button className="btn btn--primary btn--xl" onClick={onStart}>{t('welcome.cta')}</button>
       </div>

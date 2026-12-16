@@ -130,7 +130,7 @@ export function Agenda() {
   return (
     <div className="page page--agenda">
       <header className="pagehead">
-        <p className="eyebrow">27 dec – 3 jan</p>
+        <p className="eyebrow">27 dec - 3 jan</p>
         <h1 className="h1">Agenda</h1>
       </header>
       <div className="agenda">
