@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 export type Route =
   | 'home' | 'formulieren' | 'vluchten' | 'paklijst' | 'slaapplekken' | 'installeren'
   | 'agenda' | 'blog' | 'woordenboek' | 'shiron' | 'vinyl' | 'nu-speelt'
-  | `woorden-${string}`;
+  | `woorden-${string}` | `lied-${string}`;
 
 export const TABS = ['home', 'agenda', 'blog', 'woordenboek', 'shiron'] as const;
 export type Tab = (typeof TABS)[number];
@@ -21,6 +21,7 @@ const PARENT: Record<string, Tab> = {
 export function tabOf(route: string): Tab {
   if ((TABS as readonly string[]).includes(route)) return route as Tab;
   if (route.startsWith('woorden-')) return 'woordenboek';
+  if (route.startsWith('lied-')) return 'shiron';
   return PARENT[route] ?? 'home';
 }
 

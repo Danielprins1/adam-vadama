@@ -5,6 +5,7 @@ import { Cover, usePlayer } from '../components/Player';
 import { PageHeader } from '../components/PageHeader';
 import { go } from '../lib/router';
 import { useReducedMotion } from '../lib/motion';
+import { SongList } from './Songbook';
 
 export function Shiron() {
   const { tracks, current, setCurrent } = usePlayer();
@@ -23,11 +24,12 @@ export function Shiron() {
         </div>
         {tracks.length > 0 && <button className="btn btn--ghost" onClick={() => go('vinyl')}><Disc3 size={18} strokeWidth={1.75} aria-hidden /> Vinyl-modus</button>}
       </header>
+      <SongList />
       {tracks.length === 0 ? (
         <div className="soon">
           <Disc3 size={40} strokeWidth={1.5} aria-hidden />
-          <h2 className="h2">De liedjes komen eraan</h2>
-          <p className="muted">Hier vind je straks de liedjes van de reis, met teksten in het Hebreeuws, fonetisch en in het Nederlands.</p>
+          <h2 className="h2">Muziek komt eraan</h2>
+          <p className="muted">Hier komen straks de opnames om mee te luisteren.</p>
         </div>
       ) : (<>
       <label className="search glass">

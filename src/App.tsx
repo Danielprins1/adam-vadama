@@ -10,12 +10,14 @@ import { Agenda } from './screens/Agenda';
 import { Blog } from './screens/Blog';
 import { Dictionary, Flashcards } from './screens/Dictionary';
 import { Shiron, NowPlaying, Vinyl } from './screens/Shiron';
+import { SongReader } from './screens/Songbook';
 import { useRoute, tabOf, go, type Route } from './lib/router';
 import { store } from './lib/storage';
 
 const ONBOARD_KEY = 'adama.onboarded.v1';
 
 function Screen({ route }: { route: Route }) {
+  if (route.startsWith('lied-')) return <SongReader id={route.slice(5)} />;
   if (route.startsWith('woorden-')) return <Flashcards cat={route.slice(8)} />;
   switch (route) {
     case 'formulieren': return <Forms />;
