@@ -5,7 +5,7 @@ export const toMin = (hhmm: string) => { const [h, m] = hhmm.split(':').map(Numb
 export type Block = { item: AgendaItem; type: 'moment' | 'span' | 'open'; h: number; minutes?: number };
 
 /** px per minute for duration capsules, and minimums for legibility. */
-export const SCALE = { pxPerMin: 0.62, minSpan: 96, row: 64 };
+export const SCALE = { pxPerMin: 0.62, minSpan: 76, row: 60 };
 
 /**
  * Keeps the rooster's own order. Only items with both a start and end time get

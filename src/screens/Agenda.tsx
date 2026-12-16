@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PartyPopper, Sparkles } from 'lucide-react';
-import { AGENDA, AGENDA_STATUS, type AgendaDay } from '../data/agenda';
+import { AGENDA, type AgendaDay } from '../data/agenda';
 import { TRIP, TRIP_DAYS } from '../data/trip';
 import { AGENDA_ICONS } from '../components/Icons';
 import { BottomSheet } from '../components/BottomSheet';
@@ -122,7 +122,6 @@ export function Agenda() {
     <div className="dayhead">
       <p className="eyebrow">Dag {idx + 1} · {fmtDate(sel, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
       <h2 id="day-title" className="h2">{day.title}</h2>
-      <span className="chip chip--concept">{AGENDA_STATUS}</span>
     </div>
   );
   const body = (<><DayStrip selected={sel} onPick={pick} /><Timeline day={day} /></>);

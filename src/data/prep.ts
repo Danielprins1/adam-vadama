@@ -55,7 +55,7 @@ export const FORMS = [
 
 export const FLIGHTS = {
   gather: { time: '08:30', where: 'Bij de check-in van El Al', date: '2026-12-27' },
-  out: { no: 'LY338', from: 'AMS', to: 'TLV', date: '2026-12-27', dep: '11:15', arr: null as string | null },
+  out: { no: 'LY338', from: 'AMS', to: 'TLV', date: '2026-12-27', dep: '11:15', arr: '17:00' as string | null },
   back: { no: 'LY337', from: 'TLV', to: 'AMS', date: '2027-01-03', dep: null as string | null, arr: '10:15' },
 };
 
