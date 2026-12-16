@@ -1,35 +1,11 @@
 /**
  * Zangboek (Shiron). Alleen liederen die vrij te gebruiken zijn: traditionele en liturgische
- * teksten, plus het eigen lied van de groep. Overige titels staan als naam in OTHER.
+ * teksten, . Overige titels staan als naam in OTHER.
  * Strofen worden gescheiden door een lege regel.
  */
 export type Song = { id: string; title: string; he?: string; ph?: string; nl?: string; nlLabel?: string; en?: string; note?: string };
 
 export const SONGS: Song[] = [
-  {
-    id: 'alle-joden', title: 'Alle joden', note: 'Eigen lied van de groep',
-    nl: `Alle joden die vinden Habo fijn
-Alle joden die zingen dit refrein
-Alle joden die krijg je echt niet klein, want dat zijn ze al, ja dat zijn ze al.
-
-And een broodje Sal Meijer eet ik elke dag maar nooit met ham omdat je weet dat dat niet mag
-Daarna naar Mauwes voor mijn kippensoep
-Alles daar is koosjer geen gore troep
-Op straat zeg ik hoi wat mijn rabbi komt voorbij hij is in spanning want Jom Kipper is nabij
-Op shabbes naar sjoel ik ben toch geen goj en als je niet gaat is mijn reactie Oy!
-
-Alle joden die vinden Habo fijn
-Alle joden die zingen dit refrein
-Alle joden die krijg je echt niet klein, want dat zijn ze al, ja dat zijn ze al.
-
-Hummus op mijn challe, de matses liggen klaar, de kippensoep staat op, het vlees is al gaar
-Shabbes gaat beginnen, dus pak snel een stoel, zegen de wijn het wordt een dolle boel.
-Deze dag was best wel heel erg cool dus laila tov ik zie je snel in sjoel.
-
-Alle joden die vinden Habo fijn
-Alle joden die zingen dit refrein
-Alle joden die krijg je echt niet klein, want dat zijn ze al, ja dat zijn ze al.`,
-  },
   {
     id: 'adon-olam', title: 'Adon Olam',
     he: `אדון עולם אשר מלך
