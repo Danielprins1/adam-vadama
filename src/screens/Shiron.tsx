@@ -6,6 +6,7 @@ import { PageHeader } from '../components/PageHeader';
 import { go } from '../lib/router';
 import { useReducedMotion } from '../lib/motion';
 import { SongList } from './Songbook';
+import { tr } from '../i18n';
 
 export function Shiron() {
   const { tracks, current, setCurrent } = usePlayer();
@@ -19,35 +20,35 @@ export function Shiron() {
     <div className="page page--shiron">
       <header className="pagehead pagehead--row">
         <div>
-          <p className="eyebrow"><span lang="he" dir="rtl">שירון</span> · liedjesboek</p>
+          <p className="eyebrow"><span lang="he" dir="rtl">שירון</span> · {tr('liedjesboek')}</p>
           <h1 className="h1">Shiron</h1>
         </div>
-        {tracks.length > 0 && <button className="btn btn--ghost" onClick={() => go('vinyl')}><Disc3 size={18} strokeWidth={1.75} aria-hidden /> Vinyl-modus</button>}
+        {tracks.length > 0 && <button className="btn btn--ghost" onClick={() => go('vinyl')}><Disc3 size={18} strokeWidth={1.75} aria-hidden /> {tr('Vinyl-modus')}</button>}
       </header>
       <SongList />
       {tracks.length === 0 ? (
         <div className="soon">
           <Disc3 size={40} strokeWidth={1.5} aria-hidden />
-          <h2 className="h2">Muziek komt eraan</h2>
-          <p className="muted">Hier komen straks de opnames om mee te luisteren.</p>
+          <h2 className="h2">{tr('Muziek komt eraan')}</h2>
+          <p className="muted">{tr('Hier komen straks de opnames om mee te luisteren.')}</p>
         </div>
       ) : (<>
       <label className="search glass">
         <Search size={18} strokeWidth={1.75} aria-hidden />
-        <span className="sr-only">Zoek een lied</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek een lied" autoComplete="off" />
+        <span className="sr-only">{tr('Zoek een lied')}</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('Zoek een lied')} autoComplete="off" />
       </label>
 
       {!q.trim() && (
         <section className="sec" aria-labelledby="rec-t">
-          <h2 id="rec-t" className="h2">Aanbevolen reisliedjes</h2>
+          <h2 id="rec-t" className="h2">{tr('Aanbevolen reisliedjes')}</h2>
           <ul className="covers">
             {rec.map((t) => (
               <li key={t.id}>
                 <button className="covercard" onClick={() => open(t.id)}>
                   <Cover t={t} />
                   <strong>{t.title}</strong>
-                  <span className="muted small">{t.artist ?? 'Artiest volgt'}</span>
+                  <span className="muted small">{t.artist ?? tr('Artiest volgt')}</span>
                 </button>
               </li>
             ))}
@@ -56,7 +57,7 @@ export function Shiron() {
       )}
 
       <section className="sec" aria-labelledby="tl-t">
-        <h2 id="tl-t" className="h2">{q.trim() ? 'Resultaten' : 'Alle liedjes'}</h2>
+        <h2 id="tl-t" className="h2">{q.trim() ? tr('Resultaten') : tr('Alle liedjes')}</h2>
         {res.length ? (
           <ol className="tracks">
             {res.map((t, i) => (
@@ -64,13 +65,13 @@ export function Shiron() {
                 <button className={`track ${current?.id === t.id ? 'is-on' : ''}`} onClick={() => open(t.id)} aria-current={current?.id === t.id ? 'true' : undefined}>
                   <span className="track__n num muted">{i + 1}</span>
                   <Cover t={t} size={44} />
-                  <span className="track__txt"><strong>{t.title}</strong><span className="muted small">{t.artist ?? 'Artiest volgt'}</span></span>
+                  <span className="track__txt"><strong>{t.title}</strong><span className="muted small">{t.artist ?? tr('Artiest volgt')}</span></span>
                   <span className="muted small num">-:--</span>
                 </button>
               </li>
             ))}
           </ol>
-        ) : <p className="empty">Geen liedjes gevonden.</p>}
+        ) : <p className="empty">{tr('Geen liedjes gevonden.')}</p>}
       </section>
       </>)}
     </div>
@@ -86,40 +87,40 @@ export function NowPlaying() {
   if (!t) return (
     <div className="page page--sub">
       <PageHeader title="Shiron" parent="shiron" />
-      <p className="empty">De liedjes komen eraan.</p>
+      <p className="empty">{tr('De liedjes komen eraan.')}</p>
     </div>
   );
   const idx = tracks.findIndex((x) => x.id === t.id);
   const step = (d: number) => setCurrent(tracks[(idx + d + tracks.length) % tracks.length].id);
-  const modes: { k: LyricMode; l: string }[] = [{ k: 'he', l: 'Hebreeuws' }, { k: 'ph', l: 'Fonetisch' }, { k: 'nl', l: 'Nederlands' }];
+  const modes: { k: LyricMode; l: string }[] = [{ k: 'he', l: tr('Hebreeuws') }, { k: 'ph', l: tr('Fonetisch') }, { k: 'nl', l: tr('Nederlands') }];
 
   return (
     <div className="page page--sub page--np" style={{ '--np': t.cover.bg } as React.CSSProperties}>
-      <PageHeader title="Nu geselecteerd" parent="shiron" eyebrow="Shiron" />
+      <PageHeader title={tr('Nu geselecteerd')} parent="shiron" eyebrow="Shiron" />
       <div className="np">
         <div className="np__art"><Cover t={t} /></div>
         <div className="np__side">
           <div className="np__meta">
             <h2 className="h1">{t.title}</h2>
-            <p className="muted">{t.artist ?? 'Artiest volgt'}</p>
+            <p className="muted">{t.artist ?? tr('Artiest volgt')}</p>
           </div>
-          <div className="np__bar" aria-disabled="true" aria-label="Voortgang niet beschikbaar zonder afspeelbron">
+          <div className="np__bar" aria-disabled="true" aria-label={tr('Nog niet beschikbaar')}>
             <span className="np__track"><span /></span>
-            <span className="np__times num muted small"><span>-:--</span><span>Nog niet beschikbaar</span><span>-:--</span></span>
+            <span className="np__times num muted small"><span>-:--</span><span>{tr('Nog niet beschikbaar')}</span><span>-:--</span></span>
           </div>
           <div className="np__ctrl glass">
-            <button className="icon-btn icon-btn--lg" onClick={() => shuffle()} aria-label="Shuffle: kies een willekeurig aanbevolen lied"><Shuffle size={20} strokeWidth={1.75} /></button>
-            <button className="icon-btn icon-btn--lg" onClick={() => step(-1)} aria-label="Vorige"><SkipBack size={22} strokeWidth={1.75} /></button>
-            <button className="play" onClick={play} aria-label="Afspelen"><Play size={28} strokeWidth={2} /></button>
-            <button className="icon-btn icon-btn--lg" onClick={() => step(1)} aria-label="Volgende"><SkipForward size={22} strokeWidth={1.75} /></button>
-            <button className="icon-btn icon-btn--lg" onClick={() => go('vinyl')} aria-label="Vinyl-modus"><Disc3 size={20} strokeWidth={1.75} /></button>
+            <button className="icon-btn icon-btn--lg" onClick={() => shuffle()} aria-label="Shuffle"><Shuffle size={20} strokeWidth={1.75} /></button>
+            <button className="icon-btn icon-btn--lg" onClick={() => step(-1)} aria-label={tr('Vorige')}><SkipBack size={22} strokeWidth={1.75} /></button>
+            <button className="play" onClick={play} aria-label={tr('Afspelen')}><Play size={28} strokeWidth={2} /></button>
+            <button className="icon-btn icon-btn--lg" onClick={() => step(1)} aria-label={tr('Volgende')}><SkipForward size={22} strokeWidth={1.75} /></button>
+            <button className="icon-btn icon-btn--lg" onClick={() => go('vinyl')} aria-label={tr('Vinyl-modus')}><Disc3 size={20} strokeWidth={1.75} /></button>
           </div>
-          {t.spotifyUrl && <a className="btn btn--ghost" href={t.spotifyUrl} target="_blank" rel="noopener noreferrer">Open in Spotify</a>}
+          {t.spotifyUrl && <a className="btn btn--ghost" href={t.spotifyUrl} target="_blank" rel="noopener noreferrer">{tr('Open in Spotify')}</a>}
 
           <section className="lyrics" aria-labelledby="ly-t">
             <div className="lyrics__head">
-              <h3 id="ly-t" className="h3"><ListMusic size={18} strokeWidth={1.75} aria-hidden /> Songtekst</h3>
-              <div className="seg" role="tablist" aria-label="Weergave songtekst">
+              <h3 id="ly-t" className="h3"><ListMusic size={18} strokeWidth={1.75} aria-hidden /> {tr('Songtekst')}</h3>
+              <div className="seg" role="tablist" aria-label={tr('Weergave')}>
                 {modes.map((m) => (
                   <button key={m.k} role="tab" aria-selected={mode === m.k} className={mode === m.k ? 'is-on' : ''} onClick={() => setMode(m.k)}>{m.l}</button>
                 ))}
@@ -130,7 +131,7 @@ export function NowPlaying() {
                 {(mode === 'he' ? t.lyrics.he : mode === 'ph' ? t.lyrics.ph : t.lyrics.nl ?? []).map((l, i) => <p key={i}>{l}</p>)}
               </div>
             ) : (
-              <p className="empty">Songtekst volgt zodra de rechten geregeld zijn. Alleen gelicentieerde teksten worden toegevoegd{mode === 'nl' ? '; een Nederlandse vertaling is optioneel' : ''}.</p>
+              <p className="empty">{tr('De liedjes komen eraan.')}</p>
             )}
           </section>
         </div>
@@ -207,26 +208,26 @@ export function Vinyl() {
 
   return (
     <div className="page page--vinyl">
-      <PageHeader title="Vinyl-modus" parent="shiron" eyebrow="Shiron" tone="dark">
+      <PageHeader title={tr('Vinyl-modus')} parent="shiron" eyebrow="Shiron" tone="dark">
         <button className="glass-btn glass-btn--text" onClick={doShuffle}><Shuffle size={18} strokeWidth={1.75} aria-hidden /> Shuffle</button>
       </PageHeader>
 
       <div className={`vinyl ${stage !== 'idle' ? 'has-stage' : ''}`}>
-        <div className="vs" ref={scroller} aria-label="Hoezen: scroll en kies een plaat" role="list" tabIndex={0}>
+        <div className="vs" ref={scroller} aria-label={tr('Scroll door de stapel en kies een plaat')} role="list" tabIndex={0}>
           <div className="vs__pad" aria-hidden />
           {list.map((t) => (
             <div className="vs__item" role="listitem" key={t.id}>
-              <button className="vs__sleeve" onClick={() => choose(t)} aria-label={`Kies ${t.title}`} tabIndex={t.id.includes('~') ? -1 : 0}>
+              <button className="vs__sleeve" onClick={() => choose(t)} aria-label={t.title} tabIndex={t.id.includes('~') ? -1 : 0}>
                 <Cover t={t} />
               </button>
             </div>
           ))}
           <div className="vs__pad" aria-hidden />
         </div>
-        <p className="vinyl__hint">Scroll door de stapel en kies een plaat</p>
+        <p className="vinyl__hint">{tr('Scroll door de stapel en kies een plaat')}</p>
 
         {sel && stage !== 'idle' && (
-          <div className={`stage stage--${stage} ${instant ? 'is-instant' : ''}`} role="region" aria-label={`${sel.title} op de draaitafel`}>
+          <div className={`stage stage--${stage} ${instant ? 'is-instant' : ''}`} role="region" aria-label={sel.title}>
             <div className="tt" aria-hidden>
               <div className="tt__platter" />
               <div className="tt__arm"><span /></div>
@@ -235,11 +236,11 @@ export function Vinyl() {
             <div className="stage__sleeve"><Cover t={sel} /></div>
             <div className="stage__info">
               <strong>{sel.title}</strong>
-              <span className="small">{sel.artist ?? 'Artiest volgt'} · draait zodra afspelen gekoppeld is</span>
+              <span className="small">{sel.artist ?? tr('Artiest volgt')}</span>
               <div className="stage__btns">
-                {stage !== 'platter' && <button className="glass-btn glass-btn--text" onClick={skip}>Animatie overslaan</button>}
-                <button className="glass-btn glass-btn--text" onClick={play}><Play size={16} strokeWidth={2} aria-hidden /> Afspelen</button>
-                <button className="glass-btn glass-btn--text" onClick={backToStack}>Terug naar stapel</button>
+                {stage !== 'platter' && <button className="glass-btn glass-btn--text" onClick={skip}>{tr('Animatie overslaan')}</button>}
+                <button className="glass-btn glass-btn--text" onClick={play}><Play size={16} strokeWidth={2} aria-hidden /> {tr('Afspelen')}</button>
+                <button className="glass-btn glass-btn--text" onClick={backToStack}>{tr('Terug naar stapel')}</button>
               </div>
             </div>
           </div>

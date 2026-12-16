@@ -35,13 +35,20 @@ function cookieValue(req, name) {
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-function loginPage(error, nextPath) {
-  return `<!doctype html><html lang="nl"><head><meta charset="utf-8">
+const isNl = (req) => /^\s*nl/i.test(req.headers.get('accept-language') || '');
+const TXT = {
+  nl: { title: 'Inloggen', intro: 'Deze omgeving is alleen voor deelnemers, ouders en madrichiem.', pw: 'Wachtwoord', go: 'Inloggen', bad: 'Wachtwoord klopt niet. Probeer het opnieuw.', unset: 'Wachtwoord nog niet ingesteld.' },
+  en: { title: 'Log in', intro: 'This site is for participants, parents and madrichiem only.', pw: 'Password', go: 'Log in', bad: 'Wrong password. Please try again.', unset: 'Password not set yet.' },
+};
+
+function loginPage(error, nextPath, lang = 'nl') {
+  const x = TXT[lang];
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d0f0e" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/icons/favicon.svg"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<title>Adam v’Adama · Inloggen</title>
+<title>Adam v’Adama · ${x.title}</title>
 <style>
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#121412;
@@ -65,13 +72,13 @@ button:active{transform:scale(.97)}
 </style></head><body><main>
 <img src="/icons/icon-192.png" alt="JNF">
 <h1>Adam v’Adama</h1>
-<p>Deze omgeving is alleen voor deelnemers, ouders en madrichiem.</p>
+<p>${x.intro}</p>
 <form method="post" action="/api/login">
-<label for="pw">Wachtwoord</label>
+<label for="pw">${x.pw}</label>
 <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
 <input type="hidden" name="next" value="${esc(nextPath)}">
 ${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}
-<button type="submit">Inloggen</button>
+<button type="submit">${x.go}</button>
 </form></main></body></html>`;
 }
 
@@ -86,7 +93,7 @@ export default async function middleware(request) {
   if (PUBLIC.some((r) => r.test(path))) return next();
 
   if (!process.env.SITE_PASSWORD || !process.env.AUTH_SECRET) {
-    return html('<p>Wachtwoord nog niet ingesteld.</p>', 503);
+    return html(`<p>${TXT[isNl(request) ? 'nl' : 'en'].unset}</p>`, 503);
   }
   const good = await token();
 
@@ -106,7 +113,7 @@ export default async function middleware(request) {
       });
     }
     await new Promise((r) => setTimeout(r, 600)); // slow down guessing
-    return html(loginPage('Wachtwoord klopt niet. Probeer het opnieuw.', dest), 401);
+    return html(loginPage(TXT[isNl(request) ? 'nl' : 'en'].bad, dest, isNl(request) ? 'nl' : 'en'), 401);
   }
 
   if (safeEqual(cookieValue(request, COOKIE), good)) return next();

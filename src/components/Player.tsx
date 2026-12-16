@@ -4,6 +4,7 @@ import { music, type Track } from '../data/music';
 import { go } from '../lib/router';
 import { LOGO_PATHS } from '../assets/logo';
 import { useToast } from './Toast';
+import { tr } from '../i18n';
 
 type Ctx = { tracks: Track[]; current: Track | null; setCurrent: (id: string) => void; play: () => void; shuffle: () => string | null };
 const PlayerCtx = createContext<Ctx>({ tracks: [], current: null, setCurrent: () => {}, play: () => {}, shuffle: () => null });
@@ -16,7 +17,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => { music.list().then(setTracks); }, []);
   const current = tracks.find((t) => t.id === cur) ?? null;
   const play = async () => {
-    if (!music.canPlay) { toast('Afspelen is nog niet beschikbaar'); return; }
+    if (!music.canPlay) { toast(tr('Afspelen is nog niet beschikbaar')); return; }
     if (current) await music.play(current.id);
   };
   const shuffle = () => {
@@ -46,13 +47,13 @@ export function MiniPlayer() {
   const { current, play } = usePlayer();
   if (!current) return null;
   return (
-    <div className="mini glass" role="region" aria-label="Mini-speler">
+    <div className="mini glass" role="region" aria-label={tr('Mini-speler')}>
       <button className="mini__open" onClick={() => go('nu-speelt')} aria-label={`Open ${current.title}`}>
         <Cover t={current} size={40} />
-        <span className="mini__txt"><strong>{current.title}</strong><span className="muted small">{current.artist ?? 'Artiest volgt'}</span></span>
+        <span className="mini__txt"><strong>{current.title}</strong><span className="muted small">{current.artist ?? tr('Artiest volgt')}</span></span>
       </button>
-      <button className="icon-btn" onClick={() => go('vinyl')} aria-label="Vinyl-modus"><Disc3 size={20} strokeWidth={1.75} /></button>
-      <button className="icon-btn mini__play" onClick={play} aria-label="Afspelen"><Play size={18} strokeWidth={2} /></button>
+      <button className="icon-btn" onClick={() => go('vinyl')} aria-label={tr('Vinyl-modus')}><Disc3 size={20} strokeWidth={1.75} /></button>
+      <button className="icon-btn mini__play" onClick={play} aria-label={tr('Afspelen')}><Play size={18} strokeWidth={2} /></button>
     </div>
   );
 }

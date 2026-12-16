@@ -1,4 +1,5 @@
 import type { AgendaItem } from '../data/agenda';
+import { tr } from '../i18n';
 
 export const toMin = (hhmm: string) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
 
@@ -25,5 +26,5 @@ export function layoutDay(items: AgendaItem[]): Block[] {
 
 export function fmtDuration(min: number) {
   const h = Math.floor(min / 60), m = min % 60;
-  return [h ? `${h} uur` : '', m ? `${m} min` : ''].filter(Boolean).join(' ');
+  return [h ? `${h} ${tr('uur')}` : '', m ? `${m} ${tr('min')}` : ''].filter(Boolean).join(' ');
 }

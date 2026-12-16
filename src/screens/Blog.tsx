@@ -7,6 +7,7 @@ import { PHOTOS } from '../data/photos';
 import { Photo } from '../components/Photo';
 import { dayKey, fmtDate, now } from '../lib/time';
 import { useReducedMotion } from '../lib/motion';
+import { tr } from '../i18n';
 
 /* ------------------------------------------------------------------
    Reisblog: full focus on the days. One card per day; a day with a
@@ -97,19 +98,19 @@ function Story({ post, day, date, onClose, onPrevDay, onNextDay }: {
         <span className="story__grab" aria-hidden />
         <div className="story__veil" aria-hidden />
         <div className="story__text" ref={textRef}>
-          <h2 id="story-title" className="story__title">Dag {day}: {post.title}</h2>
+          <h2 id="story-title" className="story__title">{tr('Dag {n}: {t}', { n: day, t: post.title })}</h2>
           <p className="story__meta">{fmtDate(date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} · {post.author}</p>
           <div className="story__body">
             {paragraphs.map((t, k) => <p key={k}>{t}</p>)}
           </div>
           {!reading && (
             <button className="story__more glass glass--dark" onClick={() => setReading(true)}>
-              <ChevronUp size={18} strokeWidth={2} aria-hidden /> Lees verslag
+              <ChevronUp size={18} strokeWidth={2} aria-hidden /> {tr('Lees verslag')}
             </button>
           )}
         </div>
       </div>
-      <p className="sr-only" aria-live="polite">Foto {i + 1} van {n}</p>
+      <p className="sr-only" aria-live="polite">{tr('Foto {i} van {n}', { i: i + 1, n })}</p>
     </section>
   );
 }
@@ -134,11 +135,11 @@ export function Blog() {
   return (
     <div className="page page--blog">
       <header className="pagehead">
-        <p className="eyebrow">Adam v’Adama · 27 dec - 3 jan</p>
-        <h1 className="h1">Reisblog</h1>
+        <p className="eyebrow">Adam v’Adama · {tr('27 dec - 3 jan')}</p>
+        <h1 className="h1">{tr('Reisblog')}</h1>
       </header>
 
-      <ol className="days" aria-label="Reisdagen">
+      <ol className="days" aria-label={tr('Reisdagen')}>
         {TRIP_DAYS.map((date, i) => {
           const p = byDate.get(date);
           const title = AGENDA.find((a) => a.date === date)?.title ?? '';
@@ -148,11 +149,11 @@ export function Blog() {
               {p ? <><Photo k={p.photos[0]} sizes="(min-width: 900px) 520px, 100vw" className="dcard__img" alt="" /><span className="dcard__shade" aria-hidden /></> : null}
               <span className="dcard__n num" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
               <span className="dcard__txt">
-                <span className="dcard__date">{fmtDate(date, { weekday: 'long', day: 'numeric', month: 'long' })}{isToday ? ' · vandaag' : ''}</span>
-                <strong className="dcard__title">Dag {i + 1}: {p ? p.title : title}</strong>
+                <span className="dcard__date">{fmtDate(date, { weekday: 'long', day: 'numeric', month: 'long' })}{isToday ? tr(' · vandaag') : ''}</span>
+                <strong className="dcard__title">{tr('Dag {n}: {t}', { n: i + 1, t: p ? p.title : tr(title) })}</strong>
                 {p
-                  ? <span className="dcard__meta"><Images size={15} strokeWidth={2} aria-hidden /> {p.photos.length} foto’s</span>
-                  : <span className="dcard__meta">Verslag volgt</span>}
+                  ? <span className="dcard__meta"><Images size={15} strokeWidth={2} aria-hidden /> {tr('{n} foto’s', { n: p.photos.length })}</span>
+                  : <span className="dcard__meta">{tr('Verslag volgt')}</span>}
               </span>
               {p && <span className="dcard__go" aria-hidden><ArrowUpRight size={20} strokeWidth={2} /></span>}
             </>
@@ -167,7 +168,7 @@ export function Blog() {
 
       {sp && story !== null && (
         <div className="storywrap">
-          <button className="glass-btn glass-btn--dark storywrap__back" onClick={() => setStory(null)} aria-label="Terug naar de dagen"><ChevronLeft size={22} strokeWidth={2} /></button>
+          <button className="glass-btn glass-btn--dark storywrap__back" onClick={() => setStory(null)} aria-label={tr('Terug naar de dagen')}><ChevronLeft size={22} strokeWidth={2} /></button>
           <Story key={story} post={sp} day={story + 1} date={TRIP_DAYS[story]} onClose={() => setStory(null)}
             onPrevDay={pos > 0 ? () => setStory(daysWithPost[pos - 1]) : undefined}
             onNextDay={pos >= 0 && pos < daysWithPost.length - 1 ? () => setStory(daysWithPost[pos + 1]) : undefined} />

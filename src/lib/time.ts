@@ -1,4 +1,5 @@
 import { TRIP } from '../data/trip';
+import { intlLocale } from '../i18n';
 
 /** Current time. For testing date boundaries set localStorage 'adama.debugNow' to an ISO string. */
 export function now(): number {
@@ -39,7 +40,7 @@ export function tripPhase(at = now()): TripPhase {
   return 'after';
 }
 
-export function fmtDate(iso: string, opts: Intl.DateTimeFormatOptions, locale = 'nl-NL') {
+export function fmtDate(iso: string, opts: Intl.DateTimeFormatOptions, locale = intlLocale()) {
   const [y, m, d] = iso.split('-').map(Number);
   return new Intl.DateTimeFormat(locale, { timeZone: 'UTC', ...opts }).format(new Date(Date.UTC(y, m - 1, d)));
 }

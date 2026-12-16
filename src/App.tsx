@@ -13,10 +13,12 @@ import { Shiron, NowPlaying, Vinyl } from './screens/Shiron';
 import { SongReader } from './screens/Songbook';
 import { useRoute, tabOf, go, type Route } from './lib/router';
 import { store } from './lib/storage';
+import { tr, getLocale, type Locale } from './i18n';
+import { LangToggle } from './components/LangToggle';
 
 const ONBOARD_KEY = 'adama.onboarded.v1';
 
-function Screen({ route }: { route: Route }) {
+function Screen({ route, onLang }: { route: Route; onLang: (l: Locale) => void }) {
   if (route.startsWith('lied-')) return <SongReader id={route.slice(5)} />;
   if (route.startsWith('woorden-')) return <Flashcards cat={route.slice(8)} />;
   switch (route) {
@@ -31,11 +33,11 @@ function Screen({ route }: { route: Route }) {
     case 'shiron': return <Shiron />;
     case 'nu-speelt': return <NowPlaying />;
     case 'vinyl': return <Vinyl />;
-    default: return <Home />;
+    default: return <Home onLang={onLang} />;
   }
 }
 
-function Shell() {
+function Shell({ onLang }: { onLang: (l: Locale) => void }) {
   const route = useRoute();
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
@@ -53,10 +55,10 @@ function Shell() {
 
   return (
     <div className={`shell ${dark ? 'shell--dark' : ''}`}>
-      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>Naar inhoud</a>
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>{tr('Naar inhoud')}</a>
       <NavBar active={tabOf(route)} />
       <main id="main" ref={main} tabIndex={-1} className="main" key={route}>
-        <Screen route={route} />
+        <Screen route={route} onLang={onLang} />
       </main>
       {route !== 'nu-speelt' && route !== 'vinyl' && <MiniPlayer />}
     </div>
@@ -66,6 +68,7 @@ function Shell() {
 export default function App() {
   const [onboarded, setOnboarded] = useState(() => store.get(ONBOARD_KEY, false));
   const [splash, setSplash] = useState(!onboarded);
+  const [lang, setLang] = useState<Locale>(getLocale());
 
   const start = () => {
     store.set(ONBOARD_KEY, true);
@@ -75,11 +78,12 @@ export default function App() {
   };
 
   return (
-    <ToastProvider>
+    <ToastProvider key={lang}>
       <PlayerProvider>
-        {onboarded ? <Shell /> : (
+        {onboarded ? <Shell onLang={setLang} /> : (
           <>
             <Welcome entered={!splash} onStart={start} />
+            <LangToggle className="welcome__lang" onChange={setLang} />
             {splash && <Splash onDone={() => setSplash(false)} />}
           </>
         )}

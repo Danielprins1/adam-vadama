@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import { t } from '../i18n';
+import { t, tr } from '../i18n';
 
 type Props = {
   open: boolean;
@@ -107,7 +107,7 @@ export function BottomSheet({ open, onClose, labelledBy, header, children }: Pro
       style={{ height: full, '--off': `${base}px`, transform: open ? `translateY(${offset}px)` : undefined } as React.CSSProperties}
     >
       <div className="sheet__grab" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-        <button className="sheet__handle-btn" onClick={toggle} aria-label={snap === 'full' ? 'Paneel verkleinen' : 'Paneel vergroten'} aria-expanded={snap === 'full'}>
+        <button className="sheet__handle-btn" onClick={toggle} aria-label={snap === 'full' ? tr('Paneel verkleinen') : tr('Paneel vergroten')} aria-expanded={snap === 'full'}>
           <span className="sheet__handle" aria-hidden />
         </button>
         <div className="sheet__head">

@@ -5,9 +5,9 @@ import '@fontsource-variable/noto-sans-hebrew';
 import './styles/tokens.css';
 import './styles/app.css';
 import App from './App';
-import { setLocale } from './i18n';
+import { setLocale, initialLocale } from './i18n';
 
-setLocale('nl');
+setLocale(initialLocale());
 
 // Liquid Glass: the specular highlight follows the pointer / finger on any glass surface.
 addEventListener('pointermove', (e) => {

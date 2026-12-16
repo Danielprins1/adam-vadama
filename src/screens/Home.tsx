@@ -6,6 +6,8 @@ import { Logo } from '../components/Logo';
 import { PREP_CARDS, PRACTICAL } from '../data/prep';
 import { go } from '../lib/router';
 import { useReducedMotion } from '../lib/motion';
+import { tr, type Locale } from '../i18n';
+import { LangToggle } from '../components/LangToggle';
 
 /** Parallax: the photo drifts against the overlay as the carousel scrolls. */
 function usePrepParallax(reduced: boolean) {
@@ -50,7 +52,7 @@ function useTilt(enabled: boolean) {
   }, [enabled]);
 }
 
-export function Home() {
+export function Home({ onLang }: { onLang: (l: Locale) => void }) {
   const reduced = useReducedMotion();
   const rail = usePrepParallax(reduced);
   const [tilt, setTilt] = useState(false);
@@ -75,6 +77,7 @@ export function Home() {
     <div className="page page--home">
       <header className="home__top">
         <Logo size={44} markOnly title="JNF" />
+        <LangToggle onChange={onLang} />
       </header>
 
       <div className="home__hero">
@@ -84,10 +87,10 @@ export function Home() {
 
       <section className="sec" aria-labelledby="prep-t">
         <div className="sec__head">
-          <h2 id="prep-t" className="h2">Voorbereiding</h2>
+          <h2 id="prep-t" className="h2">{tr('Voorbereiding')}</h2>
           <div className="sec__ctrl">
-            <button className="icon-btn" onClick={() => scrollBy(-1)} aria-label="Vorige kaart"><ChevronLeft size={20} strokeWidth={1.75} aria-hidden /></button>
-            <button className="icon-btn" onClick={() => scrollBy(1)} aria-label="Volgende kaart"><ChevronRight size={20} strokeWidth={1.75} aria-hidden /></button>
+            <button className="icon-btn" onClick={() => scrollBy(-1)} aria-label={tr('Vorige kaart')}><ChevronLeft size={20} strokeWidth={1.75} aria-hidden /></button>
+            <button className="icon-btn" onClick={() => scrollBy(1)} aria-label={tr('Volgende kaart')}><ChevronRight size={20} strokeWidth={1.75} aria-hidden /></button>
           </div>
         </div>
         <div className="rail" ref={rail} tabIndex={-1}
@@ -97,8 +100,8 @@ export function Home() {
               <Photo k={c.photo} sizes="(min-width: 900px) 320px, 72vw" className="prep__img" alt="" />
               <span className="prep__shade" aria-hidden />
               <span className="prep__text">
-                <span className="prep__title">{c.title}</span>
-                <span className="prep__sub">{c.sub}</span>
+                <span className="prep__title">{tr(c.title)}</span>
+                <span className="prep__sub">{tr(c.sub)}</span>
               </span>
               <span className="prep__go" aria-hidden><ArrowUpRight size={18} strokeWidth={1.75} /></span>
             </a>
@@ -106,23 +109,23 @@ export function Home() {
         </div>
         {tiltSupported && (
           <button className="link-btn" onClick={askTilt} aria-pressed={tilt}>
-            {tilt ? 'Kantel-effect uit' : 'Kantel-effect aan (optioneel)'}
+            {tilt ? tr('Kantel-effect uit') : tr('Kantel-effect aan (optioneel)')}
           </button>
         )}
       </section>
 
       <section className="sec sec--split" aria-labelledby="know-t">
         <div>
-          <h2 id="know-t" className="h2">Goed om te weten</h2>
+          <h2 id="know-t" className="h2">{tr('Goed om te weten')}</h2>
           <ul className="ticks">
-            {PRACTICAL.map((p) => <li key={p}><Check size={18} strokeWidth={2} aria-hidden />{p}</li>)}
+            {PRACTICAL.map((p) => <li key={p}><Check size={18} strokeWidth={2} aria-hidden />{tr(p)}</li>)}
           </ul>
         </div>
         <a href="#installeren" className="install" onClick={(e) => { e.preventDefault(); go('installeren'); }}>
           <Smartphone size={22} strokeWidth={1.75} aria-hidden />
           <span>
-            <strong>Zet op je beginscherm</strong>
-            <span className="muted">Open als app op iPhone of Android</span>
+            <strong>{tr('Zet op je beginscherm')}</strong>
+            <span className="muted">{tr('Open als app op iPhone of Android')}</span>
           </span>
           <ArrowUpRight size={18} strokeWidth={1.75} aria-hidden />
         </a>
