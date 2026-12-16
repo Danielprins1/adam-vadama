@@ -79,7 +79,7 @@ export function Home() {
 
       <div className="home__hero">
         <Countdown />
-        <Photo k="wadi" className="home__photo" sizes="50vw" eager />
+        <Photo k="ruines" className="home__photo" sizes="50vw" eager />
       </div>
 
       <section className="sec" aria-labelledby="prep-t">

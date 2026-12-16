@@ -109,7 +109,7 @@ export function Packing() {
     <div className="page page--sub">
       <PageHeader title="Paklijst" parent="home" eyebrow="Voorbereiding" />
       <div className="pack-hero">
-        <Photo k="duinen" className="pack-hero__img" sizes="(min-width: 900px) 640px, 100vw" alt="" eager />
+        <Photo k="verrekijkers" className="pack-hero__img" sizes="(min-width: 900px) 640px, 100vw" alt="" eager />
         <div className="pack-hero__meter glass">
           <div className="ring" style={{ '--p': pct } as React.CSSProperties} role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={ALL.length} aria-label="Ingepakt">
             <span className="num">{done}<small>/{ALL.length}</small></span>
