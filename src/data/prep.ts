@@ -62,7 +62,7 @@ export const FLIGHTS = {
 export const PREP_CARDS: { route: 'vluchten' | 'paklijst' | 'slaapplekken'; title: string; sub: string; photo: PhotoKey }[] = [
   { route: 'paklijst', title: 'Paklijst', sub: 'Max. 23 kg · vink af wat je hebt', photo: 'verrekijkers' },
   { route: 'vluchten', title: 'Vluchtgegevens', sub: 'LY338 · 27 dec · 11:15', photo: 'oase' },
-  { route: 'slaapplekken', title: 'Slaapplekken', sub: 'Arava en Jeruzalem', photo: 'nacht' },
+  { route: 'slaapplekken', title: 'Slaapplekken', sub: 'Arava en Jeruzalem', photo: 'krater' },
 ];
 
 export const STAYS = [
