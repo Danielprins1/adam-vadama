@@ -28,8 +28,7 @@ export const PACKING: PackCategory[] = [
   ] },
   { id: 'verzorging', title: 'Verzorging', items: [
     { id: 'toilet', label: 'Toiletartikelen' },
-    { id: 'douche', label: 'Douchegel en shampoo', note: 'Niet aanwezig op de kibboets' },
-    { id: 'handdoeken', label: 'Handdoeken' },
+    { id: 'douche', label: 'Douchegel en shampoo', note: 'Niet aanwezig op de moshav' },
     { id: 'zonnebrand', label: 'Zonnebrand' },
     { id: 'zonnebril', label: 'Zonnebril' },
     { id: 'lenzen', label: 'Lenzen of bril' },

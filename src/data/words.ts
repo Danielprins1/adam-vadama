@@ -6,7 +6,7 @@ export const CATEGORIES: WordCategory[] = [
   { id: 'begroetingen', title: 'Begroetingen', he: 'ברכות', blurb: 'Kennismaken en contact leggen' },
   { id: 'dagelijks', title: 'Dagelijks leven', he: 'יום יום', blurb: 'Handig voor onderweg' },
   { id: 'eten', title: 'Eten en drinken', he: 'אוכל', blurb: 'Van de eetzaal tot de markt' },
-  { id: 'kibboets', title: 'Kibboets en landbouw', he: 'קיבוץ', blurb: 'Werken in de Arava' },
+  { id: 'kibboets', title: 'Moshav en landbouw', he: 'קיבוץ', blurb: 'Werken in de Arava' },
   { id: 'slang', title: 'Israëlische slang', he: 'סלנג', blurb: 'Praat zoals de locals' },
   { id: 'zinnen', title: 'Handige zinnen', he: 'משפטים', blurb: 'Als één woord niet genoeg is' },
 ];
