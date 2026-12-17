@@ -18,6 +18,7 @@ export const PACKING: PackCategory[] = [
     { id: 'broeken', label: 'Lange broeken, liefst geen jeans' },
     { id: 'vies', label: 'Kleding die vies mag worden' },
     { id: 'ondergoed', label: 'Ondergoed en sokken' },
+    { id: 'sportkleding', label: 'Sportkleding' },
     { id: 'zwem', label: 'Zwemkleding' },
     { id: 'shabbat', label: 'Shabbat-kleding (net)' },
     { id: 'kippah', label: 'Kippah (voor de jongens)' },

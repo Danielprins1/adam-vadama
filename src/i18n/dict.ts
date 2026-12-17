@@ -164,6 +164,7 @@ export const EN: Record<string, string> = {
   'Stevige, gesloten werkschoenen': 'Sturdy, closed work shoes',
   'Toiletartikelen': 'Toiletries',
   'Douchegel en shampoo': 'Shower gel and shampoo',
+  'Sportkleding': 'Sportswear',
   'Niet aanwezig op de moshav': 'Not available at the moshav',
   'Zonnebrand': 'Sunscreen',
   'Zonnebril': 'Sunglasses',
